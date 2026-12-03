@@ -13,15 +13,16 @@ Source de référence du plan qualité. Les fichiers Markdown de ce dossier sont
 | [05_tests.md](05_tests.md) | Stratégie de tests, critères de qualité et de couverture, workflow |
 | [06_onboarding.md](06_onboarding.md) | Documentation d’onboarding (README, CONTRIBUTING) |
 | [07_choix_technologiques.md](07_choix_technologiques.md) | Choix technologiques, infrastructure et architecture |
+| [08_iam.md](08_iam.md) | Gestion des identités et des accès : groupes, accès GitHub, Azure, bases de données et outils |
 
 ## Structure
 
 ```
 quality_plan/
   README.md
-  01_organisation.md ... 07_choix_technologiques.md
+  01_organisation.md ... 08_iam.md
   pdf/               versions figées
-    quality_plan_v1.0.pdf, quality_plan_v1.1.pdf, quality_plan_v2.0.pdf
+    quality_plan_v1.0.pdf, quality_plan_v1.1.pdf, quality_plan_v2.0.pdf, quality_plan_v2.1.pdf
 ```
 
 ## Versions
@@ -31,6 +32,7 @@ quality_plan/
 | v1.0 | [pdf/quality_plan_v1.0.pdf](pdf/quality_plan_v1.0.pdf) | première version complète, point de départ de la conversion en Markdown (31 octobre 2026) |
 | v1.1 | [pdf/quality_plan_v1.1.pdf](pdf/quality_plan_v1.1.pdf) | version générée le 6 novembre 2026, à partir des fichiers Markdown |
 | v2.0 | [pdf/quality_plan_v2.0.pdf](pdf/quality_plan_v2.0.pdf) | version générée le 3 décembre 2026 : Brevo, email uniquement, nommage des branches `MOOZO-CU-<id>_<Titre>` |
+| v2.1 | [pdf/quality_plan_v2.1.pdf](pdf/quality_plan_v2.1.pdf) | version générée le 3 décembre 2026 : ajout de la partie sur la gestion des identités et des accès (IAM), à compléter |
 
 Les brouillons v0.0 à v0.3 ont été retirés du dépôt le 6 novembre 2026. Ils restent consultables dans l’historique git (commit `19546d9`).
 
