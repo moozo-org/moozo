@@ -52,7 +52,7 @@ Point d'avancement du projet Moozo avec Lucas Guiard : bilan du sprint 1, prése
 
 ### Informations de Lucas
 
-- Une avocate présentera fin novembre ou début décembre (date exacte à confirmer) une partie sur la légalité et la faisabilité. Point important pour Moozo, qui manipulera des photos d'utilisateurs ; l'équipe peut déjà commencer à y réfléchir.
+- Une avocate présentera le 4 décembre 2026 une partie sur la légalité et la faisabilité. Point important pour Moozo, qui manipulera des photos d'utilisateurs ; l'équipe peut déjà commencer à y réfléchir.
 - Lucas ne note pas de souci particulier et encourage l'équipe à continuer ainsi : l'équipe avance bien.
 
 ---
@@ -89,7 +89,7 @@ Point d'avancement du projet Moozo avec Lucas Guiard : bilan du sprint 1, prése
 
 - Livraison de la V0 de l'infra le 26 octobre.
 - Prochaine réunion avec Lucas : présentation avec indicateurs d'avancement (tickets, % WBS, % jours-hommes) et export du Jira par sprint.
-- Intervention de l'avocate fin novembre / début décembre sur la légalité du projet (photos des utilisateurs) ; début de réflexion en amont.
+- Intervention de l'avocate le 4 décembre 2026 sur la légalité du projet (photos des utilisateurs) ; début de réflexion en amont.
 - Livraison de la V1 le 7 février.
 
 ---

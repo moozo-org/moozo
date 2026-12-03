@@ -15,7 +15,7 @@ techniques et le produit final.
 
 - [Développeur Backend](backend.md)
 - [Développeur Frontend](frontend.md)
-- [Développeur iOS](ios.md)
+- [Développeur iOS](ios-developer.md)
 - [Développeur Algorithmique](algorithm.md)
 - [Machine Learning Engineer](machine-learning.md)
 - [DevOps Engineer](devops.md)

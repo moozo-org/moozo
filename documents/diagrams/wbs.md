@@ -41,7 +41,6 @@ flowchart LR
     n27 --> n32["Personnaliser le mail RSVP"]
     n27 --> n33["Prévisualiser le mail"]
     n27 --> n34["Paramétrer les relances automatiques"]
-    n27 --> n35["Choisir le mode d'envoi"]
     n27 --> n36["Envoyer un RSVP ou relance individuelle"]
     n27 --> n37["Relance automatique X jours avant l'événement"]
     n27 --> n38["Refus automatique des non-répondants"]

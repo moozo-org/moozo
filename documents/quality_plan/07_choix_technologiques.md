@@ -18,21 +18,21 @@ Ainsi, React avec TypeScript constitue un choix adapté pour le frontend web de 
 
 ### Flutter
 
-L'application mobile du projet Moozo est destinée principalement aux organisateurs et aux prestataires, qui doivent gérer l'événement directement depuis leur smartphone. Pour cela, Flutter a été choisi.
+L’application mobile du projet Moozo est destinée principalement aux organisateurs et aux prestataires, qui doivent gérer l’événement directement depuis leur smartphone. Pour cela, Flutter a été choisi.
 
-Flutter permet de développer une application mobile multiplateforme (iOS et Android) à partir d'une base de code unique, tout en conservant des performances proches du natif. Contrairement à des solutions basées sur un pont JavaScript, Flutter compile directement en code natif ARM, ce qui garantit une fluidité constante dans les interfaces dynamiques comme le plan de table ou la gestion des invités en temps réel.
+Flutter permet de développer une application mobile multiplateforme (iOS et Android) à partir d’une base de code unique, tout en conservant des performances proches du natif. Contrairement à des solutions basées sur un pont JavaScript, Flutter compile directement en code natif ARM, ce qui garantit une fluidité constante dans les interfaces dynamiques comme le plan de table ou la gestion des invités en temps réel.
 
 Le langage Dart, typé statiquement, apporte les mêmes garanties de fiabilité que TypeScript côté web : détection des erreurs dès la compilation, meilleure maintenabilité et collaboration facilitée sur un projet manipulant de nombreuses entités (événements, invités, tables, photos, prestataires).
 
-Flutter repose sur une architecture à base de widgets, comparable dans son principe à l'approche component-based de React utilisée côté web. Cette proximité conceptuelle (composants réutilisables, gestion d'état, cycle de vie) facilite la montée en compétence de l'équipe et limite la duplication de logique métier entre le web et le mobile, même si les deux stacks restent techniquement distinctes.
+Flutter repose sur une architecture à base de widgets, comparable dans son principe à l’approche component-based de React utilisée côté web. Cette proximité conceptuelle (composants réutilisables, gestion d’état, cycle de vie) facilite la montée en compétence de l’équipe et limite la duplication de logique métier entre le web et le mobile, même si les deux stacks restent techniquement distinctes.
 
-Flutter dispose également d'un écosystème mature de packages permettant d'intégrer facilement les fonctionnalités nécessaires à une application événementielle : accès à la caméra, notifications push, gestion des médias et intégration avec les services natifs des plateformes.
+Flutter dispose également d’un écosystème mature de packages permettant d’intégrer facilement les fonctionnalités nécessaires à une application événementielle : accès à la caméra, notifications push, gestion des médias et intégration avec les services natifs des plateformes.
 
 Ainsi, Flutter permet de développer une application mobile performante, cohérente sur iOS et Android, adaptée aux besoins des organisateurs et prestataires du projet Moozo, tout en réduisant les efforts de maintenance liés à une base de code mobile unique.
 
 ## Backend (API)
 
-Nos choix se font dans l’objectif d’avoir une api rapide et claire, un code lisible et maintenable
+Nos choix se font dans l’objectif d’avoir une API rapide et claire, un code lisible et maintenable.
 
 ### Golang
 
@@ -42,7 +42,7 @@ Go est un langage compilé qui produit un binaire natif, ce qui lui confère des
 
 #### Lisibilité et maintenabilité
 
-Go impose un style de code unique via gofmt et un ensemble de contraintes volontairement restrictives (pas de surcharge, pas d'héritage, gestion d'erreur explicite). Cela rend le code homogène et facilement lisible par tous les membres d'une équipe, ce qui est particulièrement pertinent dans un contexte de projet en groupe.
+Go impose un style de code unique via gofmt et un ensemble de contraintes volontairement restrictives (pas de surcharge, pas d’héritage, gestion d’erreur explicite). Cela rend le code homogène et facilement lisible par tous les membres d’une équipe, ce qui est particulièrement pertinent dans un contexte de projet en groupe.
 
 #### Simplicité du déploiement
 
@@ -52,23 +52,23 @@ Go compile en un binaire statique autonome, sans runtime externe à installer. C
 
 #### Approche OpenAPI First
 
-Ogen adopte une approche *API First* : le fichier OpenAPI est la source de vérité unique à partir de laquelle le code serveur est entièrement généré (routing, validation, sérialisation). Cela garantit une cohérence permanente entre la documentation et l'implémentation.
+Ogen adopte une approche *API First* : le fichier OpenAPI est la source de vérité unique à partir de laquelle le code serveur est entièrement généré (routing, validation, sérialisation). Cela garantit une cohérence permanente entre la documentation et l’implémentation.
 
 #### Réduction du boilerplate
 
-Le développeur n'implémente que la logique métier, sous forme d'une interface Go générée. Tout le code d'infrastructure HTTP est pris en charge par Ogen, ce qui réduit les erreurs et le temps de développement.
+Le développeur n’implémente que la logique métier, sous forme d’une interface Go générée. Tout le code d’infrastructure HTTP est pris en charge par Ogen, ce qui réduit les erreurs et le temps de développement.
 
 #### Sécurité par le compilateur
 
-Si le spec OpenAPI évolue, le compilateur Go signale immédiatement les handlers manquants ou incompatibles. C'est une garantie structurelle de cohérence, plus fiable qu'une convention d'équipe.
+Si la spécification OpenAPI évolue, le compilateur Go signale immédiatement les handlers manquants ou incompatibles. C’est une garantie structurelle de cohérence, plus fiable qu’une convention d’équipe.
 
 ## Backend (IA)
 
 Pourquoi l’intégrer dans un microservice séparé ?
 
-- Le backend principal est en GO
+- Le backend principal est en Go
 - L’IA consomme beaucoup de CPU/RAM
-- Les mises à jours du service d’IA et de l’API ne sont pas synchrone
+- Les mises à jour du service d’IA et de l’API ne sont pas synchrones
 - Rollback/scalabilité indépendant
 
 ### Python
@@ -90,19 +90,19 @@ Pourquoi pas TensorFlow ? Plus lourd et complexe, fait pour de gros projets avec
 
 ### MongoDB
 
-Le projet Moozo manipule plusieurs types d'entités qui évoluent au cours du développement : utilisateurs, événements, invités, tables, photos, demandes de prestations, etc. Pour stocker ces données, nous avons retenu MongoDB.
+Le projet Moozo manipule plusieurs types d’entités qui évoluent au cours du développement : utilisateurs, événements, invités, tables, photos, demandes de prestations, etc. Pour stocker ces données, nous avons retenu MongoDB.
 
 MongoDB est une base de données orientée document : les données sont stockées sous forme de documents JSON (en BSON en interne). Ce modèle correspond bien aux objets manipulés côté API, ce qui simplifie le passage entre la base et le code applicatif sans passer par un mapping relationnel complexe.
 
-Sur un projet en phase de conception, le modèle de données évolue régulièrement. Avec une base relationnelle, chaque modification de schéma implique une migration. MongoDB n'impose pas de schéma fixe au niveau de la base : ajouter un champ comme un statut RSVP, une préférence alimentaire ou un rôle prestataire ne demande pas de migration. La validation du schéma reste assurée côté API, ce qui garantit la cohérence des données sans bloquer les itérations.
+Sur un projet en phase de conception, le modèle de données évolue régulièrement. Avec une base relationnelle, chaque modification de schéma implique une migration. MongoDB n’impose pas de schéma fixe au niveau de la base : ajouter un champ comme un statut RSVP, une préférence alimentaire ou un rôle prestataire ne demande pas de migration. La validation du schéma reste assurée côté API, ce qui garantit la cohérence des données sans bloquer les itérations.
 
-Le modèle document est aussi adapté à des entités riches comme un événement, qui regroupe naturellement plusieurs informations liées (configuration, planning, liste d'invités, tables). Stocker ces informations dans un même document évite des jointures multiples et reste lisible à manipuler.
+Le modèle document est aussi adapté à des entités riches comme un événement, qui regroupe naturellement plusieurs informations liées (configuration, planning, liste d’invités, tables). Stocker ces informations dans un même document évite des jointures multiples et reste lisible à manipuler.
 
-MongoDB dispose enfin d'un écosystème mature : drivers officiels pour Go et Python, outils d'indexation, sauvegardes et bonne intégration en environnement conteneurisé.
+MongoDB dispose enfin d’un écosystème mature : drivers officiels pour Go et Python, outils d’indexation, sauvegardes et bonne intégration en environnement conteneurisé.
 
 #### Pourquoi pas SQL (PostgreSQL / MySQL) ?
 
-Une base SQL comme PostgreSQL impose un schéma strict et des migrations à chaque évolution du modèle. Cela apporte une garantie d'intégrité forte, mais ralentit les itérations sur un projet où la structure des entités n'est pas encore figée. Pour Moozo, la flexibilité de MongoDB et la rapidité de développement priment sur la rigidité d'un schéma relationnel.
+Une base SQL comme PostgreSQL impose un schéma strict et des migrations à chaque évolution du modèle. Cela apporte une garantie d’intégrité forte, mais ralentit les itérations sur un projet où la structure des entités n’est pas encore figée. Pour Moozo, la flexibilité de MongoDB et la rapidité de développement priment sur la rigidité d’un schéma relationnel.
 
 ## Infrastructure & déploiement
 
@@ -140,7 +140,7 @@ Azure Blob Storage est utilisé pour stocker les photos, les plans de salle et l
 
 #### Azure Key Vault
 
-Azure Key Vault est utilisé pour stocker les secrets applicatifs : clés Stripe, URI MongoDB, tokens JWT, clés API, identifiants email ou SMS. Cela évite de mettre des secrets dans le code, dans des fichiers .env partagés ou dans les variables de pipeline sans contrôle. C’est une brique simple mais importante pour rendre l’infrastructure plus propre et plus sécurisée.
+Azure Key Vault est utilisé pour stocker les secrets applicatifs : clés Stripe, URI MongoDB, clés API, clé API Brevo. Cela évite de mettre des secrets dans le code, dans des fichiers .env partagés ou dans les variables de pipeline sans contrôle. C’est une brique simple mais importante pour rendre l’infrastructure plus propre et plus sécurisée.
 
 #### Azure Monitor + Log Analytics
 
@@ -160,15 +160,13 @@ Le choix retenu est donc progressif : GitHub Container Registry pour le dévelop
 
 Azure CDN ou Front Door n’est pas nécessaire dès le MVP. Ce service peut être ajouté plus tard si les galeries photos deviennent fortement utilisées. Son rôle serait d’accélérer le chargement des fichiers statiques et des médias, notamment les photos partagées pendant les événements.
 
-#### Azure Communication Services Email & SMS
+#### Brevo (email transactionnel)
 
-Azure Communication Services est retenu pour gérer les communications transactionnelles de Moozo. La partie **Email** couvre les emails de vérification de compte, de réinitialisation de mot de passe, d’invitation RSVP, de relance et de notification. La partie **SMS** couvre les messages liés aux RSVP, aux relances et éventuellement à certains codes de vérification.
+Brevo est retenu pour gérer les emails transactionnels de Moozo : codes de vérification de compte et de réinitialisation de mot de passe (codes à 6 chiffres), invitations RSVP, relances et notifications.
 
-Ce choix permet de rester dans l’écosystème Azure au lieu d’ajouter des services externes comme Brevo pour l’email ou OVHcloud SMS pour les SMS. Il est donc plus intéressant dans le cadre du projet, car il permet de travailler une brique supplémentaire d’Azure : création du service, configuration du domaine d’envoi, intégration API, gestion des clés, suivi des envois et supervision.
+Ce choix a été fait côté backend pour sa praticité : l’intégration se fait par API, sans serveur SMTP auto-hébergé. Rien n’étant encore déployé et l’infrastructure passant par Terraform, le changement par rapport à Azure Communication Services n’a pas d’impact sur l’existant (compte rendu du 6 novembre 2026).
 
-Pour Moozo, l’email et le SMS ne sont pas le cœur du produit, mais ils restent nécessaires dans plusieurs parcours utilisateurs. Utiliser Azure Communication Services permet de couvrir ces besoins sans mettre en place de serveur SMTP auto-hébergé ni multiplier les prestataires externes.
-
-Le SMS reste cependant un coût variable important, car il dépend directement du nombre de messages envoyés. C’est donc un point à prendre en compte dans l’estimation des coûts, surtout dans les scénarios de croissance et de forte utilisation.
+L’email est le seul canal de communication avec les utilisateurs : Moozo n’envoie pas de SMS. La clé API Brevo est stockée dans Azure Key Vault.
 
 ### MongoDB Atlas
 
@@ -226,7 +224,7 @@ Des zones DNS privées associées au VNet font résoudre les noms managés vers 
 | API Go | Privé | Ingress interne au VNet, atteignable uniquement derrière l’App Gateway. |
 | Microservice IA | Privé strict | Appelé uniquement par l’API Go ; jamais exposé. |
 | MongoDB / Blob / Key Vault | Privé (Private Link) | Aucun accès Internet ; trafic via private endpoints. |
-| Stripe, Communication Services | Egress sortant | Appels sortants contrôlés depuis l’API. |
+| Stripe, Brevo | Sortant (egress) | Appels sortants contrôlés depuis l’API. |
 
 ### Observabilité
 
@@ -274,7 +272,7 @@ terraform/
 │ ├─ keyvault/ Key Vault + private endpoint + RBAC
 │ ├─ identity/ managed identities + role assignments
 │ ├─ observability/ Log Analytics + App Insights + alertes
-│ └─ communication/ Azure Communication Services (e-mail / SMS)
+│ └─ communication/ Brevo (email)
 ├─ providers.tf provider azurerm
 └─ versions.tf versions Terraform & providers épinglées
 ```

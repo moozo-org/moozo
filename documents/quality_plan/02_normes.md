@@ -23,10 +23,9 @@ Les branches utilisées sont les suivantes :
 
 - **main** : version stable du projet
 - **develop** : branche principale de développement
-- **feature/nom-feature** : développement d’une nouvelle fonctionnalité
-- **fix/nom-fix** : correction d’un bug
-- **docs/nom-documentation** : modification documentaire
-- **refactor/nom-refactor** : refactorisation sans changement fonctionnel
+- **MOOZO-CU-`<id>`_`<Titre>`** : branche de travail liée à un ticket ClickUp (fonctionnalité, correction, refactorisation, documentation ou tests), par exemple `MOOZO-CU-1an5q3z9dzc_Api-design`
+
+Le nom est copié directement depuis le ticket ClickUp, ce qui associe automatiquement la branche au ticket. Le type de travail est indiqué dans le préfixe du message de commit. Ce format remplace les préfixes `feature/`, `fix/`, `docs/` et `refactor/`, voir la [décision technique 06](../deliverables_register/technical_decisions/decision_06_branch-naming.md).
 
 Toute fusion vers **develop** doit passer par une pull request validée par au moins un autre membre de l’équipe.
 
@@ -78,7 +77,7 @@ Les règles Go suivantes sont appliquées :
 - Préférence pour la composition plutôt que l’héritage
 - Commentaires GoDoc obligatoires pour les éléments exportés
 - Gestion systématique des erreurs
-- Ajout de contexte aux erreurs avec fmt.Errorf("...: %w", err) lorsque pertinent
+- Ajout de contexte aux erreurs avec fmt.Errorf(« ...: %w », err) lorsque pertinent
 - Utilisation de context.Context en premier argument pour les opérations longues, réseau ou annulables
 - Un package doit avoir une responsabilité claire
 - Éviter les packages génériques de type utils

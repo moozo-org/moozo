@@ -4,7 +4,7 @@
 
 ### Phase 0 - Développement
 
-Phase de construction. Le développement se fait en local (docker-compose : API, IA, MongoDB) ; l'infrastructure Azure est montée à la demande via Terraform pour validation ou démo, puis détruite.
+Phase de construction. Le développement se fait en local (docker-compose : API, IA, MongoDB) ; l’infrastructure Azure est montée à la demande via Terraform pour validation ou démo, puis détruite.
 
 | Ressource | Choix technique | Plans / forfait | Coût estimatif / mois HT |
 |---|---|---|---|
@@ -22,13 +22,12 @@ Phase de construction. Le développement se fait en local (docker-compose : API,
 | Monitoring / logs | Azure Monitor + Log Analytics |  | 0 € |
 | Registry Docker | GitHub Container Registry |  | 0 € |
 | CI/CD | GitHub Actions |  | 0 € |
-| Email transactionnel | Azure Communication Services Email |  | ≈ 0 € |
-| SMS RSVP / rappels | Azure Communication Services SMS |  | ≈ 0 à 2 € |
-| Total estimatif |  |  | ≈ 0 à 10 € |
+| Email transactionnel | Brevo | Free (300 / jour) | 0 € |
+| Total estimatif |  |  | ≈ 0 à 7 € |
 
 ### Phase 1 - Lancement / MVP
 
-Mise en production avec les premiers utilisateurs (≈ 10 événements/mois, ~500 SMS). Architecture légère : ingress HTTPS natif de Container Apps, sans pare-feu applicatif dédié.
+Mise en production avec les premiers utilisateurs (≈ 10 événements/mois). Architecture légère : ingress HTTPS natif de Container Apps, sans pare-feu applicatif dédié.
 
 | Ressource | Choix technique | Plans / forfait | Coût estimatif / mois HT |
 |---|---|---|---|
@@ -46,13 +45,12 @@ Mise en production avec les premiers utilisateurs (≈ 10 événements/mois, ~50
 | Monitoring / logs | Azure Monitor + Log Analytics |  | ≈ 0 à 2 € |
 | Registry Docker | GitHub Container Registry |  | 0 € |
 | CI/CD | GitHub Actions |  | 0 € |
-| Email transactionnel | Azure Communication Services Email | 2 000 / mois | ≈ 0,50 € |
-| SMS RSVP / rappels | Azure Communication Services SMS | 500 / mois | ≈ 35 € |
-| Total estimatif |  |  | ≈ 50 à 75 € |
+| Email transactionnel | Brevo | Free (300 / jour) | 0 € |
+| Total estimatif |  |  | ≈ 14 à 40 € |
 
 ### Phase 2 - Croissance
 
-Usage régulier (≈ 50 événements/mois, ~3 000 SMS). Activation du pare-feu applicatif (WAF) et des endpoints privés ; base en tier dédié.
+Usage régulier (≈ 50 événements/mois). Activation du pare-feu applicatif (WAF) et des endpoints privés ; base en tier dédié.
 
 | Ressource | Choix technique | Plans / forfait | Coût estimatif / mois HT |
 |---|---|---|---|
@@ -70,13 +68,12 @@ Usage régulier (≈ 50 événements/mois, ~3 000 SMS). Activation du pare-feu a
 | Monitoring / logs | Azure Monitor + Log Analytics |  | ≈ 10 à 30 € |
 | Registry Docker | Azure Container Registry | Basic | ≈ 5 € |
 | CI/CD | GitHub Actions |  | 0 € |
-| Email transactionnel | Azure Communication Services Email | 15 000 / mois | ≈ 3 à 8 € |
-| SMS RSVP / rappels | Azure Communication Services SMS | 3 000 / mois | ≈ 210 € |
-| Total estimatif |  |  | ≈ 370 à 470 € |
+| Email transactionnel | Brevo | Starter - 15 000 / mois | ≈ 20 à 25 € |
+| Total estimatif |  |  | ≈ 170 à 295 € |
 
 ### Phase 3 - Échelle
 
-Forte charge (≈ 200 événements/mois, ~12 000 SMS). Plans dédiés pour l'API et l'IA, CDN pour les médias, capacité WAF accrue.
+Forte charge (≈ 200 événements/mois). Plans dédiés pour l’API et l’IA, CDN pour les médias, capacité WAF accrue.
 
 | Ressource | Choix technique | Plans / forfait | Coût estimatif / mois HT |
 |---|---|---|---|
@@ -94,9 +91,8 @@ Forte charge (≈ 200 événements/mois, ~12 000 SMS). Plans dédiés pour l'API
 | Monitoring / logs | Azure Monitor + Log Analytics |  | ≈ 60 à 150 € |
 | Registry Docker | Azure Container Registry | Standard / Premium | ≈ 20 à 50 € |
 | CI/CD | GitHub Actions |  | ≈ 0 à 30 € |
-| Email transactionnel | Azure Communication Services Email | 75 000 / mois | ≈ 15 à 30 € |
-| SMS RSVP / rappels | Azure Communication Services SMS | 12 000 / mois | ≈ 840 € |
-| Total estimatif |  |  | ≈ 1 400 à 2 100 € |
+| Email transactionnel | Brevo | Starter - 75 000 / mois | ≈ 55 à 100 € |
+| Total estimatif |  |  | ≈ 625 à 1 325 € |
 
 ## Planning / Gantt
 

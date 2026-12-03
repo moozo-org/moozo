@@ -1,6 +1,6 @@
 # Outils
 
-## Git / Github
+## Git / GitHub
 
 Utilisation de Git et GitHub pour la gestion des versions du code et l’organisation des différents projets.
 
@@ -16,7 +16,7 @@ La documentation (cahiers des charges, rapports, plan qualité, suivi, tableaux)
 
 OneDrive n’est plus utilisé pour les documents vivants (anciens fichiers Word et Excel), voir la [décision technique 05](../deliverables_register/technical_decisions/decision_05_docs-as-code.md). Le dossier existant reste une archive.
 
-## Google drive
+## Google Drive
 
 Google Drive sert uniquement au stockage des graphiques faits avec draw.io
 

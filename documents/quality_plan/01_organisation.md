@@ -104,21 +104,21 @@ Même si je ne suis pas en spé IA, l’IA et la conception d’algorithmes sont
 
 ### Kesavan NAGENDRAN : Développeur Cyber sécurité et opérationnel
 
-En alternance depuis un an et demi en tant qu'Analyste SOC, j'évolue au quotidien dans la détection, l'analyse et la réponse aux incidents de sécurité. Pour cela, je m'appuie activement sur des solutions de type SIEM, SOAR et EDR, ce qui me donne une vision très concrète des menaces actuelles et des mécanismes de défense.
+En alternance depuis un an et demi en tant qu’Analyste SOC, j’évolue au quotidien dans la détection, l’analyse et la réponse aux incidents de sécurité. Pour cela, je m’appuie activement sur des solutions de type SIEM, SOAR et EDR, ce qui me donne une vision très concrète des menaces actuelles et des mécanismes de défense.
 
-Fort de cette expérience de terrain et passionné par l'audit, mon rôle au sein du projet s'apparente à celui d’un pentester. J'ai pour mission d'analyser et de décortiquer les stacks technologiques modernes que nous utilisons afin d'en comprendre précisément les rouages, les interactions et les limites.
+Fort de cette expérience de terrain et passionné par l’audit, mon rôle au sein du projet s’apparente à celui d’un pentester. J’ai pour mission d’analyser et de décortiquer les stacks technologiques modernes que nous utilisons afin d’en comprendre précisément les rouages, les interactions et les limites.
 
-Mon objectif principal est d'éprouver ces architectures en traquant les vulnérabilités et en identifiant les potentielles failles de sécurité. En adoptant cette approche offensive (complémentaire à mon profil défensif), je ne me contente pas de relever les problèmes : je propose également des axes d'amélioration concrets et des recommandations techniques pour durcir nos systèmes, garantissant ainsi la robustesse et la fiabilité de notre projet.
+Mon objectif principal est d’éprouver ces architectures en traquant les vulnérabilités et en identifiant les potentielles failles de sécurité. En adoptant cette approche offensive (complémentaire à mon profil défensif), je ne me contente pas de relever les problèmes : je propose également des axes d’amélioration concrets et des recommandations techniques pour durcir nos systèmes, garantissant ainsi la robustesse et la fiabilité de notre projet.
 
 ### Serge GABA : Développeur Frontend Mobile
 
-Développeur Flutter/Dart passionné par le multiplateforme (iOS et Android), je me spécialise aujourd'hui en cybersécurité et architecture des systèmes d'information dans le cadre de mon MSc à Epitech Paris.
+Développeur Flutter/Dart passionné par le multiplateforme (iOS et Android), je me spécialise aujourd’hui en cybersécurité et architecture des systèmes d’information dans le cadre de mon MSc à Epitech Paris.
 
-J'ai développé et déployé plusieurs applications mobiles en Flutter, en m'appuyant sur une architecture Clean Architecture avec BLoC/Riverpod/GetX côté frontend, et Node.js/PostgreSQL/MongoDB côté backend.
+J’ai développé et déployé plusieurs applications mobiles en Flutter, en m’appuyant sur une architecture Clean Architecture avec BLoC/Riverpod/GetX côté frontend, et Node.js/PostgreSQL/MongoDB côté backend.
 
-Sur ce projet, mon rôle est d'assurer le développement de l'application mobile, en veillant à ce qu'elle s'intègre proprement avec les briques backend et infrastructure construites par le reste de l'équipe, tout en appliquant les bonnes pratiques de sécurité côté client
+Sur ce projet, mon rôle est d’assurer le développement de l’application mobile, en veillant à ce qu’elle s’intègre proprement avec les briques backend et infrastructure construites par le reste de l’équipe, tout en appliquant les bonnes pratiques de sécurité côté client
 
-Ma double casquette mobile/cybersécurité me permet d'aborder le développement applicatif avec une attention particulière portée à la sécurité des flux de données et à la robustesse face aux menaces côté client.
+Ma double casquette mobile/cybersécurité me permet d’aborder le développement applicatif avec une attention particulière portée à la sécurité des flux de données et à la robustesse face aux menaces côté client.
 
 ### Grégoire VAILLANT : PO / Développeur full stack
 
@@ -149,5 +149,5 @@ Légende :
 - **R** (Responsible, réalisateur) : exécute la tâche, plusieurs personnes possibles.
 - **A** (Accountable, approbateur) : supervise, valide le livrable et rend compte, un seul par tâche.
 - **C** (Consulted, consulté) : conseille dans son domaine, consulté avant la décision.
-- **I** (Informed, informé) : tenu au courant de l'avancement et des résultats.
+- **I** (Informed, informé) : tenu au courant de l’avancement et des résultats.
 - **A/R** : la même personne est à la fois approbateur et réalisateur de la tâche.

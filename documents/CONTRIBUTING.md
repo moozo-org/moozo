@@ -12,11 +12,7 @@ Le projet utilise les branches principales suivantes :
 
 * `main` : contient uniquement une version stable du projet
 * `develop` : branche principale de développement
-* `feature/nom-feature` : développement d’une nouvelle fonctionnalité
-* `fix/nom-fix` : correction d’un bug
-* `refactor/nom-refactor` : refactorisation sans changement fonctionnel
-* `docs/nom-doc` : modification de documentation
-* `test/nom-test` : ajout ou modification de tests
+* `MOOZO-CU-<id>_<Titre>` : branche de travail liée à un ticket ClickUp (fonctionnalité, correction, refactorisation, documentation ou tests)
 
 Aucun commit direct n’est autorisé sur `main` ou `develop`.
 
@@ -29,17 +25,15 @@ Avant de commencer une tâche, se placer sur `develop`, récupérer la dernière
 ```bash
 git checkout develop
 git pull origin develop
-git checkout -b feature/nom-feature
+git checkout -b MOOZO-CU-<id>_<Titre>
 ```
 
-Le nom de branche doit être court, explicite et lié au ticket ClickUp lorsque possible.
+Toute branche de travail est créée à partir d’un ticket ClickUp. Son nom est copié directement depuis le ticket : `MOOZO-CU-<id>_<Titre>`, où `<id>` est l’identifiant du ticket et `<Titre>` son titre, mots séparés par des tirets. L’intégration GitHub de ClickUp associe alors automatiquement la branche au ticket. Le type de travail est indiqué dans le préfixe des messages de commit (voir le § 2). Voir la [décision technique 06](deliverables_register/technical_decisions/decision_06_branch-naming.md).
 
-Exemples :
+Exemple :
 
 ```bash
-feature/MOOZO-42-create-event
-fix/MOOZO-58-email-validation
-refactor/MOOZO-61-auth-service
+MOOZO-CU-1an5q3z9dzc_Api-design
 ```
 
 ---

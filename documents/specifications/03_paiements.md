@@ -76,17 +76,18 @@ En tant qu’utilisateur, je veux déclarer un litige sur un paiement afin d’o
 
 ### Ajouter un moyen de paiement
 
-Permettre à un utilisateur d'enregistrer un moyen de paiement dans son profil.
+Permettre à un utilisateur d’enregistrer un moyen de paiement dans son profil.
 
 #### Règles métier
 
-- Les données de carte sont tokenisées via un prestataire de paiement (ex: Stripe)
-- Aucune donnée de carte sensible n'est stockée en base
+- Les données de carte sont tokenisées via un prestataire de paiement (ex. Stripe)
+- Aucune donnée de carte sensible n’est stockée en base
 - Un utilisateur peut enregistrer plusieurs moyens de paiement
 
 #### API
 
-- `POST /api/users/me/payment-methods`
+- `POST /users/me/payment-methods`
+- Corps attendu : `{ "stripe_token": "..." }`
 
 #### Validations
 
@@ -112,12 +113,12 @@ Permettre à un utilisateur de supprimer une carte bancaire de son profil.
 
 #### API
 
-- `DELETE /api/users/me/payment-methods/{paymentMethodId}`
+- `DELETE /users/me/payment-methods/{payment_method_id}`
 
 #### Validations
 
 - Utilisateur authentifié
-- Moyen de paiement appartient à l'utilisateur
+- Moyen de paiement appartient à l’utilisateur
 
 #### Tests
 
@@ -125,37 +126,38 @@ Permettre à un utilisateur de supprimer une carte bancaire de son profil.
 - 403 si pas propriétaire
 - 404 si moyen de paiement inexistant
 - 409 si paiement en cours lié
-- 200 + supprimé
+- 204 + supprimé
 
 ### Payer une prestation
 
 #### Objectif
 
-Permettre à un organisateur de payer une prestation depuis l'événement.
+Permettre à un organisateur de payer une prestation depuis l’événement.
 
 #### Règles métier
 
-- La prestation doit avoir le statut ACCEPTEE (demande acceptée par le prestataire)
+- La prestation doit avoir le statut `accepted` (demande acceptée par le prestataire)
 - Le paiement est effectué via le prestataire de paiement (Stripe)
 - Un historique du paiement est créé en base
 - Le prestataire reçoit une notification après paiement confirmé
 
 #### API
 
-- `POST /api/events/{eventId}/prestations/{prestationId}/pay`
+- `POST /events/{event_id}/services/{service_id}/pay`
+- Corps attendu : `{ "payment_method_id": "..." }`
 
 #### Validations
 
 - Utilisateur authentifié
-- Rôle = ORGANIZER
-- Événement appartenant à l'organisateur
-- Prestation au statut ACCEPTEE
+- Rôle = `organizer`
+- Événement appartenant à l’organisateur
+- Prestation au statut `accepted`
 - Moyen de paiement valide sélectionné
 
 #### Tests
 
 - 401 si non connecté
-- 403 si pas organisateur ou pas propriétaire de l'événement
+- 403 si pas organisateur ou pas propriétaire de l’événement
 - 404 si prestation ou événement inexistant
 - 400 si prestation non acceptée
 - 400 si aucun moyen de paiement
@@ -169,15 +171,15 @@ Permettre à un utilisateur de consulter tous ses paiements effectués et de té
 
 #### Règles métier
 
-- Seul l'utilisateur connecté peut consulter son propre historique
+- Seul l’utilisateur connecté peut consulter son propre historique
 - Chaque paiement affiche : date, montant, prestataire, prestation, moyen de paiement
 - Une facture PDF est téléchargeable pour chaque paiement
 
 #### API
 
-- `GET /api/users/me/payments`
-- `GET /api/users/me/payments/{paymentId}`
-- `GET /api/users/me/payments/{paymentId}/invoice`
+- `GET /users/me/payments` — Query params : `?page=1`
+- `GET /users/me/payments/{payment_id}`
+- `GET /users/me/payments/{payment_id}/invoice`
 
 #### Validations
 
@@ -195,25 +197,26 @@ Permettre à un utilisateur de consulter tous ses paiements effectués et de té
 
 #### Objectif
 
-Permettre le remboursement total ou partiel d'un paiement effectué.
+Permettre le remboursement total ou partiel d’un paiement effectué.
 
 #### Règles métier
 
-- Le remboursement est déclenché via l'API Stripe
+- Le remboursement est déclenché via l’API Stripe
 - Deux types possibles : total ou partiel (avec montant saisi)
 - Un remboursement partiel ne peut pas dépasser le montant initial
-- Le statut du paiement passe à REFUNDED ou PARTIALLY_REFUNDED
-- L'utilisateur et le prestataire sont notifiés
+- Le statut du paiement passe à `refunded` ou `partially_refunded`
+- L’utilisateur et le prestataire sont notifiés
 
 #### API
 
-- `POST /api/users/me/payments/{paymentId}/refund`
+- `POST /users/me/payments/{payment_id}/refund`
+- Corps attendu : `{ "type": "full|partial", "amount": 12.5 }` (`amount` obligatoire pour un remboursement partiel)
 
 #### Validations
 
 - Utilisateur authentifié
-- Paiement appartient à l'utilisateur
-- Paiement au statut COMPLETED
+- Paiement appartient à l’utilisateur
+- Paiement au statut `completed`
 - Montant du remboursement partiel > 0 et <= montant initial
 
 #### Tests
@@ -223,31 +226,32 @@ Permettre le remboursement total ou partiel d'un paiement effectué.
 - 404 si paiement inexistant
 - 400 si paiement déjà remboursé
 - 400 si montant partiel invalide
-- 200 + statut REFUNDED ou PARTIALLY_REFUNDED
-- notification envoyée à l'utilisateur et au prestataire
+- 200 + statut `refunded` ou `partially_refunded`
+- notification envoyée à l’utilisateur et au prestataire
 
 ### Gérer les litiges
 
-Permettre à un utilisateur de déclarer un problème sur un paiement et d'en suivre la résolution.
+Permettre à un utilisateur de déclarer un problème sur un paiement et d’en suivre la résolution.
 
 #### Règles métier
 
-- Un litige ne peut être ouvert que sur un paiement au statut COMPLETED
+- Un litige ne peut être ouvert que sur un paiement au statut `completed`
 - Un seul litige actif par paiement
-- L'utilisateur peut joindre un message et des justificatifs
-- Le statut du litige évolue : OUVERT → EN_COURS → RESOLU / FERME
-- L'équipe admin est notifiée à l'ouverture du litige
+- L’utilisateur peut joindre un message et des justificatifs
+- Le statut du litige évolue : `open` → `in_progress` → `resolved` / `closed`
+- L’équipe admin est notifiée à l’ouverture du litige
 
 #### API
 
-- `POST /api/users/me/payments/{paymentId}/disputes`
-- `GET /api/users/me/payments/{paymentId}/disputes/{disputeId}`
+- `POST /users/me/payments/{payment_id}/disputes`
+- Corps attendu : multipart, champs `message` (obligatoire) et `documents` (justificatifs, optionnels)
+- `GET /users/me/payments/{payment_id}/disputes/{dispute_id}`
 
 #### Validations
 
 - Utilisateur authentifié
-- Paiement appartient à l'utilisateur
-- Paiement au statut COMPLETED
+- Paiement appartient à l’utilisateur
+- Paiement au statut `completed`
 - Pas de litige déjà ouvert sur ce paiement
 - Message obligatoire
 
@@ -258,5 +262,5 @@ Permettre à un utilisateur de déclarer un problème sur un paiement et d'en su
 - 404 si paiement inexistant
 - 409 si litige déjà existant
 - 400 si message absent
-- 201 + litige créé au statut OUVERT
+- 201 + litige créé au statut `open`
 - Notification admin envoyée

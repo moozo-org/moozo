@@ -43,7 +43,7 @@ flowchart TD
     monitor --> slack
 
     subgraph ext["Intégrations externes"]
-        comm["Communication Services<br/>e-mail + SMS (RSVP)"]
+        comm["Brevo<br/>email"]
         stripe["Stripe - paiements"]
     end
     api --> comm

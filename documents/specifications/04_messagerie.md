@@ -6,13 +6,14 @@
 
 #### User story
 
-En tant qu’organisateur, je veux créer une conversation avec un prestataire de mon évènement afin de pouvoir échanger avec lui.
+En tant qu’organisateur, je veux créer une conversation avec un prestataire afin de pouvoir échanger avec lui.
 
 #### Critères d’acceptation
 
-- Présence d’un bouton "Contacter".
+- Présence d’un bouton « Contacter ».
 - Une seule conversation possible par prestataire.
-- Impossible de créer une conversation avec un utilisateur non lié à l’évènement.
+- Une conversation lie un organisateur et un prestataire ; elle peut être rattachée à un événement (tag), de façon optionnelle.
+- Le tag peut être ajouté, modifié ou retiré après la création de la conversation.
 - Si une conversation existe déjà, redirection vers celle-ci.
 - La conversation apparaît immédiatement dans la liste des conversations.
 
@@ -38,10 +39,10 @@ En tant que participant à une conversation, je veux envoyer un message afin de 
 #### Critères d’acceptation
 
 - Présence d’un champ de saisie obligatoire.
-- Bouton "Envoyer" actif uniquement si contenu présent.
+- Bouton « Envoyer » actif uniquement si contenu présent.
 - Le message apparaît immédiatement dans la conversation.
 - Le message est envoyé en temps réel au destinataire.
-- Le message a le statut "envoyé".
+- Le message a le statut « envoyé ».
 
 ### Notifications
 
@@ -65,28 +66,29 @@ En tant qu’utilisateur connecté, je veux recevoir des notifications afin d’
 
 ##### Règles métier
 
-- Une conversation peut exister uniquement entre un prestataire et un organisateur.
+- Une conversation peut exister uniquement entre un prestataire et un organisateur
 - Une seule conversation par paire prestataire/organisateur
+- La conversation peut être rattachée à un événement de l’organisateur (tag optionnel, `event_id`)
 
 ##### API
 
-- `POST /api/events/{eventId}/conversations`
+- `POST /conversations`
+- Corps attendu : `{ "provider_id": "...", "event_id": "..." }` (`event_id` optionnel)
 
 ##### Validations
 
-- Utilisateur authentifié
-- Event existant
-- Utilisateur propriétaire de l’évènement
-- Le receiver existe et est lié à l’évènement
-- Pas de chat déjà existant
+- Utilisateur authentifié avec le rôle `organizer`
+- Le prestataire existe
+- Si `event_id` est fourni : événement existant et appartenant à l’organisateur
+- Pas de conversation déjà existante pour cette paire
 
 ##### Tests
 
-- 403 si non participant
 - 401 si non connecté
-- 404 si event non existant
+- 403 si non organisateur ou événement d’un autre organisateur
+- 404 si prestataire ou événement inexistant
 - 409 si conversation déjà existante
-- Conversation créée
+- 201 + conversation créée
 - Participants correctement assignés
 
 #### Récupération des conversations
@@ -94,23 +96,47 @@ En tant qu’utilisateur connecté, je veux recevoir des notifications afin d’
 ##### Règles métier
 
 - Retourne uniquement les conversations de l’utilisateur connecté
+- Peut être filtré sur les conversations rattachées à un événement
 
 ##### API
 
-- `GET /api/events/{eventId}/conversations`
+- `GET /conversations` — Query params : `?event_id=...`
 
 ##### Validations
 
 - Utilisateur authentifié
-- Event existant
-- Utilisateur propriétaire de l’évènement
+- Si `event_id` est fourni : identifiant valide
 
 ##### Tests
 
-- 403 si non participant
 - 401 si non connecté
-- 404 si event non existant
-- Liste filtrée automatiquement
+- 400 si `event_id` invalide
+- 200 + liste filtrée automatiquement
+
+#### Rattacher une conversation à un événement
+
+##### Règles métier
+
+- Le tag lie la conversation à un événement ; l’omettre le retire
+- Seuls les participants de la conversation peuvent modifier le tag
+
+##### API
+
+- `PUT /conversations/{conversation_id}`
+- Corps attendu : `{ "event_id": "..." }` (omettre `event_id` retire le tag)
+
+##### Validations
+
+- Utilisateur authentifié
+- Utilisateur participant à la conversation
+- Si `event_id` est fourni : événement existant
+
+##### Tests
+
+- 401 si non connecté
+- 403 si non participant
+- 404 si conversation ou événement inexistant
+- 200 + conversation avec son tag à jour
 
 #### Envoi d’un message
 
@@ -120,7 +146,8 @@ En tant qu’utilisateur connecté, je veux recevoir des notifications afin d’
 
 ##### API
 
-- `POST /api/conversations/{conversationId}/messages`
+- `POST /conversations/{conversation_id}/messages`
+- Corps attendu : `{ "content": "..." }`
 - `Envoi sur socket aussi`
 
 ##### Validations
@@ -134,27 +161,27 @@ En tant qu’utilisateur connecté, je veux recevoir des notifications afin d’
 - 401 si non connecté
 - 404 si conversation non existante
 - Message créé
-- status = SENT
+- status = `sent`
 
 #### Réception/Lecture d’un message
 
 ##### Règles métier
 
-- Marque les messages comme READ si destinataire
+- Marque les messages comme `read` si destinataire
 
 ##### API
 
-- `GET /api/conversations/{conversationId}/messages`
+- `GET /conversations/{conversation_id}/messages`
 
 ##### Validations
 
 - Utilisateur authentifié
-- Le receiver existe et est lié à l’évènement
+- Utilisateur participant à la conversation
 
 ##### Tests
 
 - 403 si non participant
-- Message marqué comme READ
+- Message marqué comme `read`
 
 #### Suivi des messages
 
@@ -164,17 +191,18 @@ En tant qu’utilisateur connecté, je veux recevoir des notifications afin d’
 
 ##### API
 
-- `PUT /api/conversations/{conversationId}/messages`
+- `PUT /conversations/{conversation_id}/messages`
+- Corps attendu : `{ "message_ids": ["..."] }`
 
 ##### Validations
 
 - Utilisateur authentifié
-- Le receiver existe et est lié à l’évènement
+- Utilisateur participant à la conversation
 
 ##### Tests
 
 - 403 si non participant
-- Message marqué comme READ
+- Message marqué comme `read`
 
 ### Notification des messages
 
@@ -183,11 +211,11 @@ En tant qu’utilisateur connecté, je veux recevoir des notifications afin d’
 ##### Règles métier
 
 - Retourne uniquement les notifications de l’utilisateur connecté
-- Types: MESSAGE, EVENT, PHOTO (à changer)
+- Types: `message`, `event`, `photo` (à changer)
 
 ##### API
 
-- `GET /api/notifications/`
+- `GET /notifications`
 
 ##### Validations
 
@@ -202,3 +230,4 @@ En tant qu’utilisateur connecté, je veux recevoir des notifications afin d’
 ##### API (webhook interne)
 
 - `POST /internal/notifications/send`
+- Corps attendu : `{ "user_id": "...", "type": "message|event|photo", "target_id": "..." }`

@@ -14,9 +14,9 @@ Les organisateurs d’événements (mariages, séminaires, anniversaires, confé
 
 ## Objectifs
 
-Faire passer l’organisation d’événements en mode smart : un espace unique pour gérer vos évènements. Gérer les invités, plan de table, infos et prestataires de confiance. Les organisateurs gagnent du temps, les invités vivent une expérience fluide et connectée. Moozo : l’app qui simplifie tout, et sublime chaque instant.
+Faire passer l’organisation d’événements en mode smart : un espace unique pour gérer vos événements. Gérer les invités, plan de table, infos et prestataires de confiance. Les organisateurs gagnent du temps, les invités vivent une expérience fluide et connectée. Moozo : l’app qui simplifie tout, et sublime chaque instant.
 
-Centraliser la gestion d’un évènement sur une seule plateforme permettant à la fois :
+Centraliser la gestion d’un événement sur une seule plateforme permettant à la fois :
 
 - La préparation
 - La coordination

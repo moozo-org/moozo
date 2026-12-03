@@ -8,12 +8,16 @@
 
 ##### User story
 
-En tant qu’organisateur, je peux créer un évènement à l’aide d’un formulaire.
+En tant qu’organisateur, je peux créer un événement à l’aide d’un formulaire.
 
 ##### Critères d’acceptation
 
-- Le formulaire contient au minimum :
-  - Nom de l’événement
+- Le formulaire contient :
+  - Titre de l’événement
+  - Description
+  - Date de début et date de fin
+  - Liste d’invités (optionnelle, nom et email)
+  - Prestations associées (optionnelles)
 - Les champs obligatoires sont validés avant soumission.
 - Un message de confirmation s’affiche après création.
 - L’événement apparaît dans la liste des événements.
@@ -50,14 +54,14 @@ En tant qu’organisateur, je veux supprimer un événement afin de le retirer d
 
 ##### User story
 
-En tant qu’organisateur, je veux ajouter un invité afin de constituer ma liste d’invités.
+En tant qu’organisateur, je veux ajouter un ou plusieurs invités afin de constituer ma liste d’invités.
 
 ##### Critères d’acceptation
 
 - Le formulaire contient :
   - Nom
-  - Email et/ou numéro de téléphone (au moins un obligatoire)
-- Le système empêche la création sans email ni téléphone.
+  - Email (obligatoire)
+- Le système empêche la création sans email valide.
 - L’invité apparaît dans la liste.
 
 #### Modifier un invité
@@ -70,7 +74,8 @@ En tant qu’organisateur, je veux modifier les informations d’un invité.
 
 - L’invité peut être sélectionné.
 - Un formulaire prérempli s’ouvre.
-- Email ou téléphone reste obligatoire.
+- L’email reste obligatoire.
+- L’organisateur peut modifier le statut RSVP de l’invité (Accepté, Refusé, En attente).
 - Les modifications sont sauvegardées.
 
 #### Supprimer un invité
@@ -94,10 +99,7 @@ En tant qu’organisateur, je veux envoyer une demande de RSVP afin de connaîtr
 ##### Critères d’acceptation
 
 - L’envoi est possible uniquement si la liste est validée.
-- L’organisateur choisit :
-  - Email
-  - SMS
-  - Les deux
+- Les demandes sont envoyées par email.
 - Les invités reçoivent un message contenant :
   - Accepté
   - Refusé
@@ -348,7 +350,7 @@ En tant qu’organisateur, je peux activer ou désactiver l’envoi des emails R
 ##### Critères d’acceptation
 
 - Un interrupteur (toggle) “Activer les emails RSVP” est disponible dans les paramètres de l’événement.
-- Par défaut, l’option est désactivée (ou activée — à définir selon règle métier).
+- Par défaut, l’option est activée.
 - Lorsque l’option est activée :
 - Les emails RSVP peuvent être envoyés aux invités.
 - Lorsque l’option est désactivée :
@@ -428,26 +430,6 @@ En tant qu’organisateur, je peux définir un nombre de jours avant relance aut
 - La relance ne doit pas être envoyée plus d’une fois par cycle défini.
 - L’envoi est journalisé.
 
-#### Choisir le mode d’envoi
-
-##### User story
-
-En tant qu’organisateur, je peux choisir le mode d’envoi (email et/ou SMS).
-
-##### Critères d’acceptation
-
-- L’organisateur peut sélectionner :
-  - Email
-  - SMS
-  - Email + SMS
-- Si SMS est sélectionné :
-- Le numéro de téléphone est obligatoire.
-- Le format du numéro est validé.
-- Si email est sélectionné :
-- Une adresse email valide est requise.
-- Le système empêche l’envoi si aucune méthode valide n’est disponible.
-- Le choix est enregistré par événement.
-
 #### Envoyer un RSVP ou relance individuelle
 
 ##### User story
@@ -503,222 +485,241 @@ Permettre à un organisateur authentifié de créer un nouvel événement sur la
 
 ##### Règles métier
 
-- Seul un utilisateur avec le rôle ORGANIZER peut créer un événement
-- Le titre est obligatoire (minimum 3 caractères)
-- La date de l'événement doit être postérieure à la date actuelle
-- L'organizerId est automatiquement assigné à l'utilisateur connecté à la création
+- Seul un utilisateur avec le rôle `organizer` peut créer un événement
+- Le titre est obligatoire (minimum 3 caractères) ; la description, la date de début et la date de fin sont obligatoires
+- La date de début doit être postérieure à la date actuelle et la date de fin ne peut pas être antérieure à la date de début
+- L’organizer_id est automatiquement assigné à l’utilisateur connecté, il n’est pas fourni dans le corps de la requête
+- Des invités (nom et email) et des prestations (identifiants de prestations existantes) peuvent être fournis à la création
+- La réponse retourne l’événement avec ses invités et ses prestations complètes
 
 ##### API
 
-- `POST /api/events`
+- `POST /events`
+- Corps attendu : `{ "title": "...", "description": "...", "start_date": "2026-12-31", "end_date": "2026-12-31", "guests": [{ "name": "...", "email": "..." }], "services": [{ "id": "..." }] }` (`guests` et `services` optionnels)
 
 ##### Validations
 
 - Utilisateur authentifié
-- Rôle = ORGANIZER
+- Rôle = `organizer`
 - Titre obligatoire (min 3 caractères)
-- Date > date actuelle
+- start_date > date actuelle
+- end_date >= start_date
+- Chaque invité : nom obligatoire et email valide
+- Chaque prestation référencée existe
 
 ##### Tests
 
 - 401 si non connecté
-- 403 si rôle différent de ORGANIZER
+- 403 si rôle différent de `organizer`
 - 400 si titre absent ou trop court
-- 400 si date passée
-- 201 + événement créé avec organizerId correctement assigné
-- L'événement apparaît dans la liste des événements de l'organisateur
+- 400 si date de début passée
+- 400 si date de fin antérieure à la date de début
+- 400 si un invité n’a pas d’email valide
+- 201 + événement créé avec organizer_id correctement assigné, invités et prestations rattachés
+- L’événement apparaît dans la liste des événements de l’organisateur
 
 #### Modification d’un événement
 
-Permettre à l'organisateur propriétaire de mettre à jour les informations d'un événement existant.
+Permettre à l’organisateur propriétaire de mettre à jour les informations d’un événement existant.
 
 ##### Règles métier
 
-- Seul l'organisateur propriétaire de l'événement peut le modifier
+- Seul l’organisateur propriétaire de l’événement peut le modifier
 - Le titre reste obligatoire après modification
-- La date modifiée doit rester postérieure à la date actuelle
+- Les dates modifiées respectent les mêmes règles qu’à la création
 
 ##### API
 
-- `PUT /api/events/{eventId}`
+- `PUT /events/{event_id}`
+- Corps attendu : `{ "title": "...", "description": "...", "start_date": "2026-12-31", "end_date": "2026-12-31" }`
 
 ##### Validations
 
 - Utilisateur authentifié
-- Rôle = ORGANIZER
-- Événement appartenant à l'utilisateur connecté
+- Rôle = `organizer`
+- Événement appartenant à l’utilisateur connecté
 - Titre obligatoire (min 3 caractères)
-- Date > date actuelle
+- start_date > date actuelle
+- end_date >= start_date
 
 ##### Tests
 
 - 401 si non connecté
-- 403 si pas propriétaire de l'événement
+- 403 si pas propriétaire de l’événement
 - 404 si événement inexistant
-- 400 si titre absent ou date invalide
+- 400 si titre absent ou dates invalides
 - 200 + mise à jour correcte des données
 
 #### Suppression d’un événement
 
-Permettre à l'organisateur de supprimer définitivement un événement et toutes ses données associées.
+Permettre à l’organisateur de supprimer définitivement un événement et toutes ses données associées.
 
 ##### Règles métier
 
-- Soft delete : le statut de l'événement passe à CANCELLED
+- Soft delete : le statut de l’événement passe à `cancelled`
 - La suppression entraîne la désactivation en cascade de : invités, plan de salle, programmation, tâches
-- Seul l'organisateur propriétaire peut effectuer cette action
+- Seul l’organisateur propriétaire peut effectuer cette action
 
 ##### API
 
-- `DELETE /api/events/{eventId}`
+- `DELETE /events/{event_id}`
 
 ##### Validations
 
 - Utilisateur authentifié
-- Rôle = ORGANIZER
-- Événement appartenant à l'utilisateur connecté
+- Rôle = `organizer`
+- Événement appartenant à l’utilisateur connecté
 
 ##### Tests
 
 - 401 si non connecté
 - 403 si non propriétaire
 - 404 si événement inexistant
-- 200 + statut = CANCELLED
+- 200 + statut = `cancelled`
 - Données liées (invités, plan, programmation, tâches) désactivées en base
 
 ### Invités
 
-#### Ajouter un invité
+#### Ajouter un ou plusieurs invités
 
-Permettre à l'organisateur de constituer sa liste d'invités pour un événement.
+Permettre à l’organisateur de constituer sa liste d’invités pour un événement.
+
+##### Règles métier
+
+- Plusieurs invités peuvent être créés en une seule requête
+- Chaque invité a un nom et un email obligatoires
+- Le statut RSVP d’un nouvel invité est `pending`
 
 ##### API
 
-- `POST /api/events/{eventId}/guests`
+- `POST /events/{event_id}/guests`
+- Corps attendu : `{ "guests": [{ "name": "...", "email": "..." }] }`
 
 ##### Validations
 
 - Utilisateur authentifié
-- Rôle = ORGANIZER
-- Événement appartenant à l'organisateur
-- Email OU téléphone obligatoire
-- Format email valide si fourni
-- Format téléphone valide si fourni
+- Rôle = `organizer`
+- Événement appartenant à l’organisateur
+- Liste d’invités non vide
+- Nom obligatoire pour chaque invité
+- Email obligatoire et valide pour chaque invité
 
 ##### Tests
 
 - 401 si non connecté
 - 403 si pas propriétaire
 - 404 si événement inexistant
-- 400 si email ET téléphone absents
-- 409 si invité déjà présent (email ou téléphone en doublon)
-- 201 + invité ajouté et visible dans la liste
+- 400 si liste vide ou email absent ou invalide
+- 409 si invité déjà présent (email en doublon)
+- 201 + invités ajoutés et retournés
 
 #### Modifier un invité
 
-Permettre à l'organisateur de mettre à jour les informations d'un invité existant.
+Permettre à l’organisateur de mettre à jour les informations d’un invité existant.
 
 ##### Règles métier
 
-- L'email OU le téléphone doit rester renseigné après modification
-- Seul l'organisateur propriétaire peut modifier un invité
+- L’email reste renseigné et valide après modification
+- L’organisateur peut modifier le statut RSVP de l’invité (`accepted`, `refused`, `pending`)
+- Seul l’organisateur propriétaire peut modifier un invité
 
 ##### API
 
-- `PUT /api/events/{eventId}/guests/{guestId}`
+- `PUT /events/{event_id}/guests/{guest_id}`
+- Corps attendu : `{ "name": "...", "email": "...", "rsvp_status": "accepted|refused|pending" }` (tous les champs sont optionnels)
 
 ##### Validations
 
 - Utilisateur authentifié
-- Rôle = ORGANIZER
-- Événement appartenant à l'organisateur
-- Email OU téléphone obligatoire après modification
+- Rôle = `organizer`
+- Événement appartenant à l’organisateur
+- Email valide si fourni
+- rsvp_status parmi les valeurs autorisées
 
 ##### Tests
 
 - 401 si non connecté
 - 403 si pas propriétaire
 - 404 si invité ou événement inexistant
-- 400 si email ET téléphone retirés
+- 400 si email ou statut invalide
 - 200 + modification correcte enregistrée
 
 #### Supprimer un invité
 
-Permettre à l'organisateur de retirer un ou plusieurs invités de la liste.
+Permettre à l’organisateur de retirer un ou plusieurs invités de la liste.
 
 ##### Règles métier
 
 - La suppression est définitive (hard delete ou soft delete selon règle métier à définir)
 - La suppression multiple est possible
-- Seul l'organisateur propriétaire peut supprimer un invité
+- Seul l’organisateur propriétaire peut supprimer un invité
 
 ##### API
 
-- `DELETE /api/events/{eventId}/guests/{guestId}`
-- `Suppression multiple : DELETE /api/events/{eventId}/guests + body { guestIds: [...] }`
+- `DELETE /events/{event_id}/guests/{guest_id}`
+- `DELETE /events/{event_id}/guests`
+- Corps attendu : `{ "guest_ids": ["..."] }` (suppression multiple)
 
 ##### Validations
 
 - Utilisateur authentifié
-- Rôle = ORGANIZER
-- Événement appartenant à l'organisateur
-- Invité lié à l'événement
+- Rôle = `organizer`
+- Événement appartenant à l’organisateur
+- Invité lié à l’événement
 
 ##### Tests
 
 - 401 si non connecté
 - 403 si pas propriétaire
 - 404 si invité ou événement inexistant
-- 200 + invité(s) supprimé(s) de la liste
+- 204 + invité(s) supprimé(s) de la liste
 
 #### Envoyer une demande de RSVP par email
 
-Permettre à l'organisateur d'envoyer une invitation RSVP aux invités par email et/ou SMS.
+Permettre à l’organisateur d’envoyer une invitation RSVP aux invités par email.
 
 ##### Règles métier
 
-- L'envoi nécessite qu'au moins un invité soit présent dans la liste
-- L'organisateur choisit le canal : email, SMS, ou les deux
-- Si SMS sélectionné : numéro de téléphone obligatoire pour chaque invité ciblé
-- Si email sélectionné : adresse email obligatoire pour chaque invité ciblé
-- Le statut RSVP de chaque invité est initialisé à EN_ATTENTE
-- L'envoi est bloqué si le mode RSVP est désactivé dans les options de l'événement
+- L’envoi nécessite qu’au moins un invité soit sélectionné dans la liste
+- Les demandes sont envoyées par email uniquement ; chaque invité ciblé doit avoir une adresse email
+- Le statut RSVP de chaque invité ciblé est initialisé à `pending`
+- L’envoi est bloqué si le mode RSVP est désactivé dans les options de l’événement
 
 ##### API
 
-- `POST /api/events/{eventId}/guests/rsvp`
+- `POST /events/{event_id}/guests/rsvp`
+- Corps attendu : `{ "guest_ids": ["..."] }`
 
 ##### Validations
 
 - Utilisateur authentifié
-- Rôle = ORGANIZER
-- Événement appartenant à l'organisateur
-- Liste d'invités non vide
-- Mode d'envoi valide (email et/ou SMS)
-- Données de contact cohérentes avec le canal choisi
+- Rôle = `organizer`
+- Événement appartenant à l’organisateur
+- Liste d’invités non vide
+- Invités liés à l’événement
 
 ##### Tests
 
 - 401 si non connecté
 - 403 si pas propriétaire
 - 404 si événement inexistant
-- 400 si liste vide ou canal invalide
+- 400 si liste vide
 - 400 si RSVP désactivé dans les options
-- 200 + RSVP envoyés + statuts initialisés à EN_ATTENTE
+- 200 + RSVP envoyés + statuts initialisés à `pending`
 
 #### Voir les invités
 
-Permettre à l'organisateur de consulter la liste complète des invités d'un événement avec leur statut RSVP.
+Permettre à l’organisateur de consulter la liste complète des invités d’un événement avec leur statut RSVP.
 
 ##### API
 
-- `GET /api/events/{eventId}/guests`
+- `GET /events/{event_id}/guests` — Query params : `?page=1`
 
 ##### Validations
 
 - Utilisateur authentifié
-- Rôle = ORGANIZER
-- Événement appartenant à l'organisateur
+- Rôle = `organizer`
+- Événement appartenant à l’organisateur
 
 ##### Tests
 
@@ -733,19 +734,20 @@ Permettre à un invité de confirmer ou décliner sa participation via le lien r
 
 ##### Règles métier
 
-- L'invité accède via un lien sécurisé et tokenisé (pas de compte requis)
+- L’invité accède via un lien sécurisé et tokenisé (pas de compte requis)
 - Le token est à usage unique et expire après un délai défini
-- Statuts possibles : ACCEPTE, REFUSE, EN_ATTENTE
+- Statuts possibles : `accepted`, `refused`, `pending`
 - Le statut est mis à jour en temps réel en base
 
 ##### API
 
-- `POST /api/events/{eventId}/guests/{guestId}/rsvp/respond`
+- `POST /events/{event_id}/guests/{guest_id}/rsvp/respond`
+- Corps attendu : `{ "token": "...", "status": "accepted|refused|pending" }`
 
 ##### Validations
 
 - Token valide et non expiré
-- Invité lié à l'événement
+- Invité lié à l’événement
 - Statut fourni parmi les valeurs autorisées
 
 ##### Tests
@@ -759,25 +761,26 @@ Permettre à un invité de confirmer ou décliner sa participation via le lien r
 
 #### Gestion de la salle
 
-Permettre à l'organisateur de modéliser l'espace de l'événement pour créer un plan de table.
+Permettre à l’organisateur de modéliser l’espace de l’événement pour créer un plan de table.
 
 ##### Règles métier
 
 - Un seul plan de salle par événement
-- L'organisateur définit les dimensions et le nombre d'étages
+- L’organisateur définit les dimensions et le nombre d’étages
 - Le plan est sauvegardé et peut être modifié ultérieurement
 
 ##### API
 
-- `POST /api/events/{eventId}/room`
+- `POST /events/{event_id}/room`
+- Corps attendu : `{ "width": 10.5, "length": 20, "floor_count": 1, "tables": [{ "shape": "...", "capacity": 8, "position": "..." }] }` (`tables` optionnel)
 
 ##### Validations
 
 - Utilisateur authentifié
-- Rôle = ORGANIZER
-- Événement appartenant à l'organisateur
+- Rôle = `organizer`
+- Événement appartenant à l’organisateur
 - Dimensions obligatoires (largeur, longueur)
-- Nombre d'étages ≥ 1
+- Nombre d’étages ≥ 1
 
 ##### Tests
 
@@ -790,23 +793,24 @@ Permettre à l'organisateur de modéliser l'espace de l'événement pour créer 
 
 #### Modification de la salle
 
-Permettre à l'organisateur de mettre à jour le plan de salle existant.
+Permettre à l’organisateur de mettre à jour le plan de salle existant.
 
 ##### Règles métier
 
-- Seul l'organisateur propriétaire peut modifier le plan
+- Seul l’organisateur propriétaire peut modifier le plan
 - La modification des tables (ajout, forme, capacité, positionnement) est incluse
 - Les tables respectent la capacité maximale définie
 
 ##### API
 
-- `PUT /api/events/{eventId}/room`
+- `PUT /events/{event_id}/room`
+- Corps attendu : `{ "width": 10.5, "length": 20, "floor_count": 1, "tables": [{ "shape": "...", "capacity": 8, "position": "..." }] }`
 
 ##### Validations
 
 - Utilisateur authentifié
-- Rôle = ORGANIZER
-- Plan existant pour l'événement
+- Rôle = `organizer`
+- Plan existant pour l’événement
 - Capacité des tables ≥ 1
 
 ##### Tests
@@ -819,21 +823,21 @@ Permettre à l'organisateur de mettre à jour le plan de salle existant.
 
 #### Visualisation du plan de table (invité)
 
-Permettre à un invité de consulter le plan de salle de l'événement en lecture seule.
+Permettre à un invité de consulter le plan de salle de l’événement en lecture seule.
 
 ##### Règles métier
 
 - Accès en lecture seule uniquement
-- Accessible uniquement si l'option "plan de table" est activée par l'organisateur
+- Accessible uniquement si l’option « plan de table » est activée par l’organisateur
 - Le clic sur une table affiche la liste des invités assignés
 
 ##### API
 
-- `GET /api/events/{eventId}/room`
+- `GET /events/{event_id}/room`
 
 ##### Validations
 
-- Invité lié à l'événement (via token ou session)
+- Invité lié à l’événement (via token ou session)
 - Option plan de table activée
 
 ##### Tests
@@ -849,13 +853,14 @@ Permettre à un invité de consulter le plan de salle de l'événement en lectur
 
 ##### API
 
-- `POST /api/events/{eventId}/programmation`
+- `POST /events/{event_id}/schedule`
+- Corps attendu : `{ "title": "...", "start_time": "2026-12-31T18:00:00Z", "end_time": "...", "description": "..." }` (`end_time` et `description` optionnels)
 
 #### Visualisation de la programmation (invité)
 
 ##### API
 
-- `GET /api/events/{eventId}/programmation`
+- `GET /events/{event_id}/schedule`
 
 ### Liste des tâches
 
@@ -863,27 +868,28 @@ Permettre à un invité de consulter le plan de salle de l'événement en lectur
 
 ##### API
 
-- `GET /api/events/{eventId}/tasks`
+- `GET /events/{event_id}/tasks`
 
 #### Ajout d’une tâche
 
-Permettre à l'organisateur de créer une tâche à réaliser pour l'événement.
+Permettre à l’organisateur de créer une tâche à réaliser pour l’événement.
 
 ##### Règles métier
 
 - Le titre est obligatoire
-- La description et la date d'échéance sont optionnelles
-- La tâche est créée avec le statut EN_COURS
+- La description et la date d’échéance sont optionnelles
+- La tâche est créée avec le statut `in_progress`
 
 ##### API
 
-- `POST /api/events/{eventId}/tasks`
+- `POST /events/{event_id}/tasks`
+- Corps attendu : `{ "title": "...", "description": "...", "due_date": "2026-12-31", "status": "in_progress|done" }` (`description`, `due_date` et `status` optionnels)
 
 ##### Validations
 
 - Utilisateur authentifié
-- Rôle = ORGANIZER
-- Événement appartenant à l'organisateur
+- Rôle = `organizer`
+- Événement appartenant à l’organisateur
 - Titre obligatoire
 
 ##### Tests
@@ -892,21 +898,22 @@ Permettre à l'organisateur de créer une tâche à réaliser pour l'événement
 - 403 si pas propriétaire
 - 404 si événement inexistant
 - 400 si titre absent
-- 201 + tâche créée avec statut EN_COURS
+- 201 + tâche créée avec statut `in_progress`
 
 #### Modification d’une tâche
 
-Permettre à l'organisateur de mettre à jour les informations d'une tâche existante.
+Permettre à l’organisateur de mettre à jour les informations d’une tâche existante.
 
 ##### API
 
-- `PUT /api/events/{eventId}/tasks/{taskId}`
+- `PUT /events/{event_id}/tasks/{task_id}`
+- Corps attendu : `{ "title": "...", "description": "...", "due_date": "2026-12-31", "status": "in_progress|done" }` (`description`, `due_date` et `status` optionnels)
 
 ##### Validations
 
 - Utilisateur authentifié
-- Rôle = ORGANIZER
-- Tâche appartenant à l'événement de l'organisateur
+- Rôle = `organizer`
+- Tâche appartenant à l’événement de l’organisateur
 - Titre obligatoire
 
 ##### Tests
@@ -919,85 +926,84 @@ Permettre à l'organisateur de mettre à jour les informations d'une tâche exis
 
 #### Validation d’une tâche
 
-- Permettre à l'organisateur de marquer une tâche comme terminée.
+- Permettre à l’organisateur de marquer une tâche comme terminée.
 
 ##### Règles métier
 
-- Le statut de la tâche passe à TERMINEE
+- Le statut de la tâche passe à `done`
 - Le changement de statut est sauvegardé en base
 - La tâche est visuellement distinguée des tâches en cours
 
 ##### API
 
-- `PUT /api/events/{eventId}/tasks/{taskId} avec { status: "TERMINEE" }`
+- `PUT /events/{event_id}/tasks/{task_id}` avec `{ "title": "...", "status": "done" }`
 
 ##### Validations
 
 - Utilisateur authentifié
-- Rôle = ORGANIZER
-- Tâche appartenant à l'événement de l'organisateur
+- Rôle = `organizer`
+- Tâche appartenant à l’événement de l’organisateur
 
 ##### Tests
 
 - 401 si non connecté
 - 403 si pas propriétaire
 - 404 si tâche inexistante
-- 200 + statut = TERMINEE enregistré en base
+- 200 + statut = `done` enregistré en base
 
 #### Suppression d’une tâche
 
-Permettre à l'organisateur de supprimer définitivement une tâche.
+Permettre à l’organisateur de supprimer définitivement une tâche.
 
 ##### API
 
-- `DELETE /api/events/{eventId}/tasks/{taskId}`
+- `DELETE /events/{event_id}/tasks/{task_id}`
 
 ##### Validations
 
 - Utilisateur authentifié
-- Rôle = ORGANIZER
-- Tâche appartenant à l'événement de l'organisateur
+- Rôle = `organizer`
+- Tâche appartenant à l’événement de l’organisateur
 
 ##### Tests
 
 - 401 si non connecté
 - 403 si pas propriétaire
 - 404 si tâche inexistante
-- 200 + tâche supprimée et disparaît immédiatement de la liste
+- 204 + tâche supprimée et disparaît immédiatement de la liste
 
 ### Options de l’événement
 
 #### Fonctionnalités
 
-Permettre à l'organisateur de configurer les options de l'événement : partage de photos, plan de table, RSVP, relances automatiques, mode d'envoi et contenu des messages.
+Permettre à l’organisateur de configurer les options de l’événement : partage de photos, plan de table, RSVP, relances automatiques et contenu des emails.
 
 ##### Règles métier
 
-- Chaque paramètre est propre à l'événement
-- Les modifications sont sauvegardées immédiatement ou via bouton "Enregistrer"
-- Si partage de photos désactivées : les invités ne voient plus l'option photo
-- Si plan de table désactivé : le plan n'est plus accessible aux invités
-- Si RSVP désactivé : aucun email/SMS RSVP ne peut être envoyé
-- La relance automatique s'envoie uniquement aux invités au statut EN_ATTENTE
-- La relance ne peut pas être envoyée plus d'une fois par cycle défini
+- Chaque paramètre est propre à l’événement
+- Les modifications sont sauvegardées immédiatement ou via bouton « Enregistrer »
+- Si partage de photos désactivées : les invités ne voient plus l’option photo
+- Si plan de table désactivé : le plan n’est plus accessible aux invités
+- Si RSVP désactivé : aucun email RSVP ne peut être envoyé
+- La relance automatique s’envoie uniquement aux invités au statut `pending`
+- La relance ne peut pas être envoyée plus d’une fois par cycle défini
 - Le délai de relance doit être un entier positif ≥ 1
-- Si SMS sélectionné : numéro de téléphone obligatoire par invité
-- Si email sélectionné : adresse email obligatoire par invité
+- Les emails sont envoyés à l’adresse email de chaque invité
 - Le refus automatique des non-répondants est activable/désactivable avec un délai en jours
 
 ##### API
 
-- `PUT /api/events/{eventId}/settings`
+- `PUT /events/{event_id}/settings`
+- Corps attendu : `{ "photo_sharing_enabled": true, "seating_plan_enabled": true, "rsvp_enabled": true, "mail_subject": "...", "rsvp_mail_body": "...", "auto_reminder_enabled": true, "rsvp_reminder_delay_days": 3, "reminder_days_before_event": 7, "auto_refuse_enabled": false, "rsvp_auto_refuse_days": 14 }`
 
 ##### Validations
 
 - Utilisateur authentifié
-- Rôle = ORGANIZER
-- Événement appartenant à l'organisateur
-- rsvpReminderDelayDays : entier ≥ 1 si relance activée
-- rsvpAutoRefuseDays : entier ≥ 1 si refus automatique activé
-- rsvpMailBody : non vide si RSVP activé
-- Mode d'envoi parmi : EMAIL, SMS, EMAIL_SMS
+- Rôle = `organizer`
+- Événement appartenant à l’organisateur
+- rsvp_reminder_delay_days : entier ≥ 1 si relance activée
+- rsvp_auto_refuse_days : entier ≥ 1 si refus automatique activé
+- rsvp_mail_body : non vide si RSVP activé
 
 ##### Tests
 
@@ -1006,8 +1012,7 @@ Permettre à l'organisateur de configurer les options de l'événement : partage
 - 404 si événement inexistant
 - 400 si délai de relance invalide (≤ 0 ou non numérique)
 - 400 si corps du mail vide alors que RSVP activé
-- 400 si mode d'envoi invalide
 - 200 + paramètres mis à jour et persistés en base
 - Désactivation photos → option photo masquée aux invités
 - Désactivation plan → plan inaccessible aux invités
-- Désactivation RSVP → boutons d'envoi désactivés
+- Désactivation RSVP → boutons d’envoi désactivés

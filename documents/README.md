@@ -325,7 +325,7 @@ Consulter [`CONTRIBUTING.md`](./CONTRIBUTING.md) pour les règles détaillées.
 
 Les profils actuellement recherchés sont détaillés dans le document suivant :
 
-[`RECRUTEMENT.md`](./recruitment/RECRUTEMENT.md)
+[`RECRUTEMENT.md`](../presentation/recruitment/RECRUTEMENT.md)
 
 ---
 

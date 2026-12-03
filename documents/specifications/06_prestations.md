@@ -18,8 +18,8 @@ En tant que prestataire connecté et validé, je peux créer une nouvelle presta
 - **When** il soumet le formulaire
 - **Then** le titre et la description sont obligatoires
 - **When** la prestation est créée
-- **Then** son statut devient automatiquement EN_ATTENTE_VALIDATION
-- **Given** une prestation en EN_ATTENTE_VALIDATION
+- **Then** son statut devient automatiquement `pending_validation`
+- **Given** une prestation en `pending_validation`
 - **Then** elle n’est pas visible publiquement
 
 ### Modification de prestation
@@ -31,13 +31,13 @@ En tant que prestataire, je peux modifier une prestation existante afin de mettr
 #### Critères d’acceptation
 
 - **Given** la prestation existe
-- **And** elle n’est pas SUPPRIMEE
+- **And** elle n’est pas `deleted`
 - **When** le prestataire modifie les informations
 - **Then** les modifications sont enregistrées
-- **Given** une prestation au statut VALIDEE
+- **Given** une prestation au statut `validated`
 - **When** elle est modifiée
-- **Then** son statut repasse automatiquement à EN_ATTENTE_VALIDATION
-- Une prestation SUPPRIMEE ne peut pas être modifiée
+- **Then** son statut repasse automatiquement à `pending_validation`
+- Une prestation `deleted` ne peut pas être modifiée
 
 ### Suppression de prestation
 
@@ -48,8 +48,8 @@ En tant que prestataire, je peux supprimer une prestation afin qu’elle ne soit
 #### Critères d’acceptation
 
 - **When** le prestataire supprime la prestation
-- **Then** son statut devient SUPPRIMEE
-- Une prestation SUPPRIMEE n’est plus visible publiquement
+- **Then** son statut devient `deleted`
+- Une prestation `deleted` n’est plus visible publiquement
 - Les données restent conservées en base
 
 ### Ajout d’une prestation à un événement
@@ -60,7 +60,7 @@ En tant que prestataire, je peux associer une prestation validée à un événem
 
 #### Critères d’acceptation
 
-- La prestation doit être au statut VALIDEE
+- La prestation doit être au statut `validated`
 - L’événement doit exister
 - Une prestation peut être liée à plusieurs événements
 - L’association est gérée via une table pivot event_prestation
@@ -74,10 +74,10 @@ En tant que prestataire, je peux mettre en pause temporairement une prestation a
 #### Critères d’acceptation
 
 - **When** le prestataire met en pause la prestation
-- **Then** son statut devient EN_PAUSE
-- Une prestation EN_PAUSE n’est pas visible publiquement
+- **Then** son statut devient `paused`
+- Une prestation `paused` n’est pas visible publiquement
 - **When** le prestataire réactive la prestation
-- **Then** elle redevient VALIDEE
+- **Then** elle redevient `validated`
 - **And** elle ne repasse pas par une validation administrative
 
 ### Accepter / refuser une demande de prestation
@@ -90,7 +90,7 @@ En tant que prestataire, je reçois une notification lorsqu’un client effectue
 
 ##### Critères d’acceptation
 
-- Une demande créée prend le statut EN_ATTENTE
+- Une demande créée prend le statut `pending`
 - Le prestataire reçoit une notification
 
 #### Accepter une demande
@@ -102,7 +102,7 @@ En tant que prestataire, je peux accepter une demande de prestation afin de conf
 ##### Critères d’acceptation
 
 - **When** le prestataire accepte la demande
-- **Then** son statut devient ACCEPTEE
+- **Then** son statut devient `accepted`
 
 #### Refuser une demande
 
@@ -113,7 +113,7 @@ En tant que prestataire, je peux refuser une demande de prestation afin de décl
 ##### Critères d’acceptation
 
 - **When** le prestataire refuse la demande
-- **Then** son statut devient REFUSEE
+- **Then** son statut devient `refused`
 - **And** il peut ajouter un motif facultatif
 
 ## Partie technique
@@ -126,7 +126,7 @@ Permet à un prestataire authentifié de créer une nouvelle prestation.
 
 #### Acteur
 
-- Prestataire connecté (rôle : PROVIDER)
+- Prestataire connecté (rôle : `provider`)
 
 #### Préconditions
 
@@ -147,18 +147,18 @@ Permet à un prestataire authentifié de créer une nouvelle prestation.
 
 #### Règles métier
 
-- La prestation est créée avec le statut : EN_ATTENTE_VALIDATION
+- La prestation est créée avec le statut : `pending_validation`
 - Elle n’est pas visible publiquement tant qu’elle n’est pas validée
 
 #### Statuts possibles d’une prestation
 
-- BROUILLON
-- EN_ATTENTE_VALIDATION
-- VALIDEE
-- REFUSEE
-- SUSPENDUE
-- SUPPRIMEE
-- EN_PAUSE
+- `draft`
+- `pending_validation`
+- `validated`
+- `refused`
+- `suspended`
+- `deleted`
+- `paused`
 
 ### Modification de prestation
 
@@ -168,8 +168,8 @@ Permet au prestataire de modifier une prestation existante.
 
 #### Règles métier
 
-- Si la prestation est VALIDEE, toute modification repasse son statut à EN_ATTENTE_VALIDATION
-- Impossible de modifier une prestation SUPPRIMEE
+- Si la prestation est `validated`, toute modification repasse son statut à `pending_validation`
+- Impossible de modifier une prestation `deleted`
 
 ### Suppression de prestation
 
@@ -179,7 +179,7 @@ Suppression logique (soft delete)
 
 #### Règles métier
 
-- Change le statut à SUPPRIMEE
+- Change le statut à `deleted`
 - Non visible publiquement
 - Historique conservé en base
 
@@ -191,7 +191,7 @@ Permet d’associer une prestation validée à un événement.
 
 #### Préconditions
 
-- Prestation VALIDEE
+- Prestation `validated`
 - Événement existant
 
 #### Règles métier
@@ -207,7 +207,7 @@ Permet au prestataire de désactiver temporairement sa prestation.
 
 #### Règles métier
 
-- Statut → EN_PAUSE
+- Statut → `paused`
 - Invisible publiquement
 - Peut être réactivée sans repasser par validation admin
 
@@ -217,10 +217,10 @@ Nouvel objet : DEMANDE_PRESTATION
 
 #### Statuts possibles d’une demande
 
-- EN_ATTENTE
-- ACCEPTEE
-- REFUSEE
-- ANNULEE
+- `pending`
+- `accepted`
+- `refused`
+- `cancelled`
 
 #### Règles métier
 
