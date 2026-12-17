@@ -1,6 +1,6 @@
-# Infrastructure version finale — cible durcie (juin 2027)
+# Infrastructure version finale — cible de production réelle
 
-Cible de la version finale du 30 juin 2027, d'après le [schéma d'architecture technique](technical_architecture.md), le Plan Qualité (`07_choix_technologiques.md`) et le plan de déploiement Azure. Elle part de la [V2](infra_v2.md). Le réseau privé (VNet, private endpoints, Application Gateway) n'est ajouté que si le second pentest ou une exigence de conformité le justifie ; la décision sera écrite.
+VFinale : architecture cible pour une mise en production réelle avec des utilisateurs, hors périmètre du projet (qui s'arrête à la V2). Établie d'après le [schéma d'architecture technique](technical_architecture.md), le Plan Qualité (`07_choix_technologiques.md`) et le plan de déploiement Azure. Elle part de la [V2](infra_v2.md). Application Gateway + WAF, VNet privé, private endpoints, Atlas M10 et Defender for Cloud y sont prévus.
 
 ```mermaid
 flowchart TD
@@ -16,9 +16,9 @@ flowchart TD
     mobile --> gw
     dns --> gw
 
-    gw["Application Gateway + WAF · conditionnel<br/>TLS · OWASP · seule entrée publique"]
+    gw["Application Gateway + WAF<br/>TLS · OWASP · seule entrée publique"]
 
-    subgraph vnet["VNet privé Azure · Belgium Central · conditionnel"]
+    subgraph vnet["VNet privé Azure · Belgium Central"]
         subgraph apps["Subnet apps"]
             api["API Go - Ogen"]
             ia["Microservice IA Python<br/>reconnaissance faciale · interne"]
@@ -95,4 +95,4 @@ flowchart TD
 - La reconnaissance faciale est activée, après l'analyse d'impact RGPD, avec consentement, minimisation et effacement testé.
 - La sécurité est renforcée : Defender for Cloud, MFA pour tous, revue des rôles, rotation des secrets, règles de détection.
 - La chaîne de déploiement mûrit : déploiement progressif, analyse des images et du Terraform dans la CI.
-- Le réseau devient privé derrière une Application Gateway avec WAF, si le second pentest le justifie.
+- Le réseau devient privé derrière une Application Gateway avec WAF.

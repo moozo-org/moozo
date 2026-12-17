@@ -1,6 +1,6 @@
-# Infrastructure V2 — cible de production (février 2027)
+# Infrastructure V2 — production, dernière version livrée (février 2027)
 
-Cible de la livraison du 28 février 2027 d'après le plan de déploiement Azure (jalon « V1 » de ce plan). Elle part de la [V1](infra_v1.md) déployée et ajoute la chaîne de déploiement automatique, un environnement de production, l'e-mail, le paiement, la supervision et des sauvegardes testées.
+Cible de la livraison du 28 février 2027 (MVP le 7 février), dernière version livrée par le projet, d'après le plan de déploiement Azure (jalon « V1 » de ce plan). Elle part de la [V1](infra_v1.md) déployée et ajoute la chaîne de déploiement automatique, un environnement de production, l'e-mail, le paiement, la supervision et des sauvegardes testées.
 
 ```mermaid
 flowchart TD
@@ -97,4 +97,4 @@ flowchart TD
 - Le microservice IA est déployé, en interne seulement.
 - Brevo, Stripe et Application Insights sont ajoutés ; les nouveaux secrets vont dans le Key Vault.
 - Les sauvegardes sont mises en place et une restauration est testée.
-- La reconnaissance faciale reste désactivée pour les utilisateurs réels, en attendant les mesures RGPD de la version finale.
+- La reconnaissance faciale reste désactivée pour les utilisateurs réels, (démonstration seulement, sur nos propres visages avec consentement) ; les mesures RGPD complètes font partie de la VFinale, hors périmètre du projet.
