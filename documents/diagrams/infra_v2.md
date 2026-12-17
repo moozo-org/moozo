@@ -1,6 +1,6 @@
-# Infrastructure V2 — production, dernière version livrée (février 2027)
+# Infrastructure V2 — production (février 2027), puis V2.5
 
-Cible de la livraison du 28 février 2027 (MVP le 7 février), dernière version livrée par le projet, d'après le plan de déploiement Azure (jalon « V1 » de ce plan). Elle part de la [V1](infra_v1.md) déployée et ajoute la chaîne de déploiement automatique, un environnement de production, l'e-mail, le paiement, la supervision et des sauvegardes testées.
+Cible de la livraison du 7 février 2027 (fin du Sprint 2), d'après le plan de déploiement Azure (jalon « V1 » de ce plan). La V2.5 (fin du Sprint 3) garde la même architecture et y ajoute le durcissement gratuit : c'est la dernière version du projet. Elle part de la [V1](infra_v1.md) déployée et ajoute la chaîne de déploiement automatique, un environnement de production, l'e-mail, le paiement, la supervision et des sauvegardes testées.
 
 ```mermaid
 flowchart TD
@@ -97,4 +97,15 @@ flowchart TD
 - Le microservice IA est déployé, en interne seulement.
 - Brevo, Stripe et Application Insights sont ajoutés ; les nouveaux secrets vont dans le Key Vault.
 - Les sauvegardes sont mises en place et une restauration est testée.
-- La reconnaissance faciale reste désactivée pour les utilisateurs réels, (démonstration seulement, sur nos propres visages avec consentement) ; les mesures RGPD complètes font partie de la VFinale, hors périmètre du projet.
+- La reconnaissance faciale n'est montrée qu'en démonstration, sur nos propres visages avec consentement.
+
+## V2.5 (fin du Sprint 3, dernière version du projet)
+
+Même schéma, sans brique payante en plus :
+
+- Biométrie conforme : AIPD, consentement explicite, purge automatique des selfies et des vecteurs, vecteurs dans un Blob chiffré par une clé gérée par le client (Key Vault).
+- Suppression des données appliquée (règles de conservation) et procédure d'effacement testée.
+- Alertes complètes avec Application Insights (5xx, temps de réponse) et règles de détection KQL validées avec le pentest de Kesavan.
+- En-tête HSTS sur l'API (ajouté par le backend).
+- Defender for Cloud (niveau gratuit), MFA pour tous, revue des rôles, rotation d'un secret.
+- Déploiement progressif avec retour arrière.
