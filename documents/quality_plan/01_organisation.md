@@ -136,7 +136,7 @@ Au cours de mon alternance chez Quiz Room, j’ai été impliqué à la fois dan
 | Développement Backend (Go / API REST)        |       R       |   R   | A/R  |    I     |         |       |
 | Modélisation base de données (MongoDB)       |       C       |  A/R  |  C   |    C     |         |       |
 | Module IA / Computer Vision (reco. faciale)  |      A/R      |   I   |  C   |    I     |         |       |
-| Infrastructure & DevOps (Docker, CI/CD, VPS) |       C       |  A/R  |  C   |    C     |         |       |
+| Infrastructure & DevOps (Docker, CI/CD, Azure) |       C       |  A/R  |  C   |    C     |         |       |
 | Sécurité & Authentification (JWT / OAuth)    |      A/R      |   C   |  C   |    I     |         |       |
 | Conformité RGPD & données personnelles       |       R       |   R   |  R   |   A/R    |         |       |
 | Tests unitaires & E2E                        |       R       |   R   | A/R  |    R     |         |       |

@@ -8,11 +8,11 @@ Phase de construction. Le développement se fait en local (docker-compose : API,
 
 | Ressource | Choix technique | Plans / forfait | Coût estimatif / mois HT |
 |---|---|---|---|
-| Frontend web | Azure Static Web Apps | Free | 0 € |
+| Frontend web | Azure Storage (site statique) | Standard LRS | ≈ 0 € |
 | Nom de domaine .fr | Registrar externe |  | ≈ 0,42 € |
 | CDN / accélération médias | Non nécessaire |  | 0 € |
-| Passerelle + WAF | Application Gateway WAF_v2 |  | ≈ 0 à 5 € |
-| Endpoints privés | Private Link |  | ≈ 0 à 2 € |
+| Passerelle + WAF | Ingress natif Container Apps |  | 0 € |
+| Endpoints privés | Non nécessaire |  | 0 € |
 | API Go | Azure Container Apps | Consumption | ≈ 0 € |
 | Microservice IA | Azure Container Apps | Consumption | ≈ 0 € |
 | Base de données | MongoDB Atlas | M0 Free | 0 € |
@@ -20,10 +20,12 @@ Phase de construction. Le développement se fait en local (docker-compose : API,
 | Sauvegardes / restauration | Non nécessaire |  | 0 € |
 | Secrets applicatifs | Azure Key Vault | Standard | ≈ 0 € |
 | Monitoring / logs | Azure Monitor + Log Analytics |  | 0 € |
-| Registry Docker | GitHub Container Registry |  | 0 € |
+| Registry Docker | Azure Container Registry | Basic | ≈ 5 € |
 | CI/CD | GitHub Actions |  | 0 € |
 | Email transactionnel | Brevo | Free (300 / jour) | 0 € |
-| Total estimatif |  |  | ≈ 0 à 7 € |
+| Total estimatif |  |  | ≈ 5 à 6 € |
+
+> **Changement de plan (V1, 27/11/2026)** : le front est servi par le site statique d'un compte de stockage (Static Web Apps n'est pas disponible dans les régions autorisées par l'abonnement), le registre est Azure Container Registry dès le départ, et il n'y a ni Application Gateway ni endpoints privés. Les ressources sont en Belgium Central. Voir la section Architecture de [07_choix_technologiques.md](../quality_plan/07_choix_technologiques.md).
 
 ### Phase 1 - Lancement / MVP
 
@@ -31,11 +33,11 @@ Mise en production avec les premiers utilisateurs (≈ 10 événements/mois). Ar
 
 | Ressource | Choix technique | Plans / forfait | Coût estimatif / mois HT |
 |---|---|---|---|
-| Frontend web | Azure Static Web Apps | Free | 0 € |
+| Frontend web | Azure Storage (site statique) | Standard LRS | ≈ 0 € |
 | Nom de domaine .fr | Registrar externe |  | ≈ 0,42 € |
 | CDN / accélération médias | Non nécessaire |  | 0 € |
 | Passerelle + WAF | Ingress natif Container Apps |  | 0 € |
-| Endpoints privés | Private Link |  | ≈ 0 à 7 € |
+| Endpoints privés | Non nécessaire |  | 0 € |
 | API Go | Azure Container Apps | Consumption | ≈ 3 à 8 € |
 | Microservice IA | Azure Container Apps | Consumption | ≈ 2 à 5 € |
 | Base de données | MongoDB Atlas | Flex | ≈ 8 à 15 € |
@@ -43,10 +45,12 @@ Mise en production avec les premiers utilisateurs (≈ 10 événements/mois). Ar
 | Sauvegardes / restauration | Atlas Flex + Blob soft-delete |  | ≈ 0 à 2 € |
 | Secrets applicatifs | Azure Key Vault | Standard | ≈ 0,10 € |
 | Monitoring / logs | Azure Monitor + Log Analytics |  | ≈ 0 à 2 € |
-| Registry Docker | GitHub Container Registry |  | 0 € |
+| Registry Docker | Azure Container Registry | Basic | ≈ 5 € |
 | CI/CD | GitHub Actions |  | 0 € |
 | Email transactionnel | Brevo | Free (300 / jour) | 0 € |
-| Total estimatif |  |  | ≈ 14 à 40 € |
+| Total estimatif |  |  | ≈ 19 à 38 € |
+
+> **Changement de plan (V1, 27/11/2026)** : mêmes changements qu'en phase 0. Les endpoints privés ne sont plus prévus au lancement : ils deviennent conditionnels (pentest, conformité).
 
 ### Phase 2 - Croissance
 

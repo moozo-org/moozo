@@ -124,9 +124,13 @@ Ce choix est aussi motivé par la montée en compétence. Moozo est un projet de
 
 Enfin, Azure reste un choix cohérent pour une application destinée à des utilisateurs français, car il permet d’héberger les ressources dans des régions proches, notamment en France ou en Europe. Cela permet de limiter la latence et de mieux maîtriser la localisation des données, un sujet de plus en plus pris en compte dans les projets numériques.
 
+> **Changement de plan (V1, 27/11/2026)** : les ressources sont en **Belgium Central** et non en France Central. La politique Azure de l'abonnement étudiant n'autorise que cinq régions (Espagne, Pologne, Suisse, Danemark, Belgique) ; Belgium Central est la plus proche et propose tous les services utilisés. Les données restent dans l'Union européenne.
+
 #### Azure Static Web Apps
 
 Azure Static Web Apps est utilisé pour héberger le frontend web de Moozo. Cette interface permet aux utilisateurs d’accéder aux fonctionnalités de la plateforme depuis un navigateur, selon leur rôle : invité, organisateur, prestataire ou administrateur. Le service est adapté à une application React TS, avec un déploiement simple depuis GitHub, la gestion du HTTPS et la possibilité d’associer un nom de domaine personnalisé.
+
+> **Changement de plan (V1, 27/11/2026)** : Static Web Apps n'est disponible dans aucune des régions autorisées par l'abonnement. En V1, le front est servi en HTTPS par le site statique d'un compte de stockage Azure (`stmoozoweb`). Static Web Apps ou Front Door restent envisagés plus tard, notamment pour ajouter des en-têtes de sécurité (HSTS).
 
 #### Azure Container Apps
 
@@ -155,6 +159,8 @@ Dans le cadre du projet Moozo, même si l’application est déployée sur Azure
 Azure Container Registry devient surtout pertinent si Moozo évolue vers une application réellement exploitée ou commercialisée. Dans ce cas, il serait plus logique de stocker les images Docker directement dans l’écosystème Azure, afin de mieux les intégrer avec Azure Container Apps, la gestion des accès, la supervision et les règles de sécurité de l’environnement cloud.
 
 Le choix retenu est donc progressif : GitHub Container Registry pour le développement, le MVP et le déploiement du projet, puis Azure Container Registry en évolution possible si l’application devient un produit réellement exploité.
+
+> **Changement de plan (V1, 27/11/2026)** : Azure Container Registry (offre Basic) est utilisé dès la V1. Container Apps y tire les images avec son identité managée, sans mot de passe (utilisateur admin désactivé), ce qui évite de stocker un jeton GitHub dans Azure.
 
 #### Azure CDN / Front Door
 
@@ -189,6 +195,24 @@ Le domaine pourra ensuite pointer vers les services hébergés sur Azure, notamm
 ## Architecture
 
 L’infrastructure de Moozo repose entièrement sur Azure. Les services applicatifs — l’API Go et le microservice de reconnaissance faciale — sont conteneurisés et exécutés sur Azure Container Apps. Le point d’entrée public est l’Application Gateway, équipée d’un pare-feu applicatif (WAF), qui assure la terminaison TLS et le routage vers l’API. Les composants applicatifs, la base de données, le stockage et les secrets sont déployés dans un réseau virtuel privé (VNet) et accessibles uniquement par liaisons privées (Private Link). L’infrastructure est décrite et déployée en Infrastructure as Code avec Terraform.
+
+> **Changement de plan (V1, 27/11/2026)** : cette section décrit l'architecture cible. La V1 déployée est plus légère : l'API est exposée par l'ingress HTTPS natif de Container Apps, sans Application Gateway, sans WAF et sans VNet ; la base, le stockage et Key Vault sont joints sur leurs points d'accès publics, en TLS, avec identité managée. Le réseau privé n'est ajouté en VFinale que si le pentest ou une exigence de conformité le justifie. Le tableau ci-dessous résume ce qui est en place par version.
+
+| Brique | V1 (en place, 27/11/2026) | V2 (prod, 28/02/2027) | VFinale (30/06/2027) |
+|---|---|---|---|
+| Région | Belgium Central (Atlas : Pays-Bas) | Identique | Identique |
+| Infrastructure as Code | Terraform, état distant dans un Blob, destruction et reconstruction testées | Dev et prod issus du même code | Identique |
+| Environnements | Dev uniquement | Dev + prod | Identique |
+| Front web | Site statique Storage, HTTPS | Domaine personnalisé | Static Web Apps ou Front Door si besoin |
+| API Go | Container Apps, ingress HTTPS natif | Identique | Identique |
+| Microservice IA | Pas encore déployé | Container Apps, ingress interne | Identique |
+| Base de données | Atlas M0, accès ouvert à toutes les IP (TLS obligatoire) | Offre avec sauvegardes (Flex) | Accès restreint |
+| Secrets | Key Vault + identités managées | Identique | Rotation testée |
+| Registre d'images | Azure Container Registry Basic | Identique | Analyse des images dans la CI |
+| CI/CD | Déploiement par scripts depuis un poste | GitHub Actions + OIDC, sans secret Azure | Déploiement progressif |
+| Observabilité | Log Analytics (30 jours), budget | Alertes et tableau de bord | Règles de détection |
+| Passerelle, WAF, VNet, Private Link | Non | Non | Conditionnel (pentest, conformité) |
+| Biométrie | Non activée | Désactivée pour les vrais utilisateurs | Consentement, clé gérée par le client, purge |
 
 Caractéristiques principales :
 
@@ -254,6 +278,8 @@ flowchart LR
   ST --> V{Validation manuelle}
   V --> P[Production]
 ```
+
+> **Changement de plan (V1, 27/11/2026)** : en V1, il n'y a qu'un environnement de développement, déployé par scripts (`scripts/deploy-api.sh`, `scripts/deploy-web.sh` du dépôt `infra`). La chaîne ci-dessous est la cible : le déploiement automatique depuis `develop` avec OIDC arrive en V2, l'environnement « staging » est remplacé par le dev, et les scans de sécurité sont ajoutés progressivement. Le Terraform de la V1 est organisé en deux racines, `shared/` et `dev/`, plutôt qu'en modules.
 
 Une pull request sur develop ou main déclenche GitHub Actions : tests (Go, Python, React) et scans de sécurité (Gitleaks, Trivy, Checkov). Si tout passe, les images Docker sont construites et poussées dans le registre, puis Terraform provisionne l’infrastructure Azure et le déploiement va sur staging, avec validation manuelle avant la production. Aucun merge n’est autorisé si la CI échoue.
 
