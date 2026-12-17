@@ -1,18 +1,24 @@
-# Architecture technique
+# Architecture technique cible (version finale)
+
+Cible du 30/06/2027, en région Belgium Central. L'Application Gateway, le WAF, le VNet et les private endpoints ne sont ajoutés que si le pentest ou une exigence de conformité le justifie ([décision technique 10](../deliverables_register/technical_decisions/decision_10_v1-scope.md)). Ce qui est déployé en V1 est décrit dans `07_choix_technologiques.md`.
 
 ```mermaid
 flowchart TD
-    web["Front web - React TS<br/>Azure Static Web Apps"]
+    web["Front web - React TS"]
     mobile["App mobile - Flutter"]
     dns["Registrar - DNS"]
 
+    host["Hébergement du front<br/>Static Web Apps ou Front Door · HSTS"]
+
+    dns --> host
+    host --> web
     web --> gw
     mobile --> gw
     dns --> gw
 
-    gw["Application Gateway + WAF<br/>TLS · OWASP · seule entrée publique"]
+    gw["Application Gateway + WAF · conditionnel<br/>TLS · OWASP · seule entrée publique"]
 
-    subgraph vnet["VNet privé Azure"]
+    subgraph vnet["VNet privé Azure · Belgium Central · conditionnel"]
         subgraph apps["Subnet apps"]
             api["API Go - Ogen"]
             ia["Microservice IA Python<br/>reconnaissance faciale · interne"]
@@ -30,16 +36,19 @@ flowchart TD
     api --> peblob
     api --> pekv
 
-    mongo["MongoDB Atlas"]
-    blob["Blob Storage<br/>photos chiffrées"]
-    kv["Key Vault - secrets"]
+    mongo["MongoDB Atlas · Pays-Bas<br/>M10 ou plus pour le private endpoint"]
+    blob["Blob Storage<br/>photos · vecteurs chiffrés par clé client<br/>(ou Atlas M10, à décider)"]
+    kv["Key Vault<br/>secrets · clé client"]
     pemongo --> mongo
     peblob --> blob
     pekv --> kv
 
-    monitor["Azure Monitor · Log Analytics<br/>App Insights · alertes"]
+    monitor["Azure Monitor · Log Analytics<br/>App Insights · règles de détection"]
+    defender["Defender for Cloud"]
     slack["Slack - alertes"]
+    api -.-> monitor
     ia -.-> monitor
+    defender -.-> monitor
     monitor --> slack
 
     subgraph ext["Intégrations externes"]
@@ -60,9 +69,9 @@ flowchart TD
     classDef app fill:#e2f4ec,stroke:#2f9e73,color:#0d4a33
     classDef private fill:#ecebfa,stroke:#5b4fc4,color:#2a2470
     classDef obs fill:#e3eefa,stroke:#3b8be0,color:#1b3a63
-    class web,mobile,dns,slack,comm,stripe public
+    class web,mobile,dns,host,slack,comm,stripe public
     class gw gateway
     class api,ia app
     class pemongo,peblob,pekv,mongo,blob,kv private
-    class monitor obs
+    class monitor,defender obs
 ```
