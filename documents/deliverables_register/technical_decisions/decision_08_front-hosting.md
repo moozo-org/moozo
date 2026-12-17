@@ -1,6 +1,6 @@
 # Décision technique 08 — Infrastructure : front web servi par le site statique d'un compte de stockage
 
-**Date :** 27 novembre 2026 (déploiement de la V1 ; note rédigée le 18 décembre 2026)
+**Date :** 27 novembre 2026
 **Statut :** Appliquée en V1, à valider en équipe
 **Décideurs :** Mehdi (responsable infrastructure)
 
