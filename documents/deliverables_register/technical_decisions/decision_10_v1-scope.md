@@ -1,10 +1,10 @@
-# Décision technique 10 — Infrastructure : périmètre de la V1 (environnement dev seul, réseau privé conditionnel)
+# Décision technique 10 — Infrastructure : périmètre de la V1 (environnement dev seul, architecture complète en VFinale)
 
 **Date :** 27 novembre 2026
 **Statut :** Appliquée en V1, à valider en équipe
 **Décideurs :** Mehdi (responsable infrastructure)
 
-> **En bref :** la V1 comporte un **seul environnement, `dev`**, exposé par l'ingress HTTPS natif de Container Apps, **sans** Application Gateway, WAF, VNet ni endpoints privés. La production arrive en V2 (28/02/2027). Le réseau privé n'est ajouté en version finale (30/06/2027) que si le pentest ou une exigence de conformité le justifie.
+> **En bref :** la V1 comporte un **seul environnement, `dev`**, exposé par l'ingress HTTPS natif de Container Apps, **sans** Application Gateway, WAF, VNet ni endpoints privés. La production arrive en V2 (28/02/2027, MVP le 07/02/2027), dernière version livrée par le projet. L'Application Gateway, le WAF, le VNet et les endpoints privés font partie de la **VFinale** : architecture cible pour une mise en production réelle avec des utilisateurs, hors périmètre du projet (qui s'arrête à la V2).
 
 ---
 
@@ -17,22 +17,22 @@ Le tableau des ressources (`08_pilotage.md`) prévoit déjà l'ingress natif au 
 ## Décision
 
 - **V1 (27/11/2026) :** un environnement `dev`, décrit en Terraform (racines `shared/` et `dev/`), déployé par scripts depuis un poste. Sécurité : HTTPS et TLS 1.2 partout, identités managées, secrets dans Key Vault.
-- **V2 (28/02/2027) :** ajout d'un environnement `prod` issu du même code Terraform, et déploiement automatique par GitHub Actions avec OIDC. Pas d'environnement staging : le `dev` joue ce rôle.
-- **Version finale (30/06/2027) :** Application Gateway, WAF, VNet et endpoints privés seulement si le second pentest ou une exigence de conformité le justifie. La décision sera écrite.
+- **V2 (28/02/2027, MVP le 07/02/2027), dernière version livrée par le projet :** ajout d'un environnement `prod` issu du même code Terraform, et déploiement automatique par GitHub Actions avec OIDC. Pas d'environnement staging : le `dev` joue ce rôle.
+- **VFinale :** architecture cible pour une mise en production réelle avec des utilisateurs, hors périmètre du projet (qui s'arrête à la V2). Application Gateway + WAF, VNet privé, endpoints privés, Atlas M10, Defender for Cloud, biométrie conforme (consentement, clé gérée par le client, purge) y sont prévus.
 
 ## Justification
 
 - **Coût :** l'Application Gateway WAF et les endpoints privés coûtent plus que tout le reste de l'infrastructure.
 - **Simplicité :** une V1 reproductible (détruite puis reconstruite avec succès) avant d'ajouter des briques.
 - **Sécurité suffisante pour un environnement de développement :** chiffrement en transit, aucun secret en clair, accès par identités managées.
-- **Besoin prouvé :** ajouter le réseau privé à partir d'un constat de pentest plutôt que par principe.
+- **Périmètre :** le projet s'arrête à la V2, sans vrais utilisateurs ; l'architecture complète n'a de sens que pour une exploitation réelle.
 
 ## Alternatives considérées
 
 | Option | Avantages | Inconvénients |
 |---|---|---|
 | **Architecture cible complète dès la V1** | Conforme au Plan Qualité | Coût hors budget ; délai |
-| **V1 dev seul, réseau privé conditionnel** (retenu) | Coût faible ; livrée et reproductible | Atlas ouvert à toutes les IP en V1 ; pas de WAF |
+| **V1 dev seul, prod en V2, architecture complète en VFinale** (retenu) | Coût faible ; livrée et reproductible | Atlas ouvert à toutes les IP en V1 ; pas de WAF |
 | **Dev + staging + prod dès la V1** | Proche de la cible | Triple coût ; un seul environnement Container Apps autorisé par région |
 
 ## Conséquences

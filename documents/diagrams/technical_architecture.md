@@ -1,6 +1,6 @@
 # Architecture technique cible (version finale)
 
-Cible du 30/06/2027, en région Belgium Central. L'Application Gateway, le WAF, le VNet et les private endpoints ne sont ajoutés que si le pentest ou une exigence de conformité le justifie ([décision technique 10](../deliverables_register/technical_decisions/decision_10_v1-scope.md)). Ce qui est déployé en V1 est décrit dans `07_choix_technologiques.md`.
+VFinale : architecture cible pour une mise en production réelle avec des utilisateurs, hors périmètre du projet (qui s'arrête à la V2), en région Belgium Central ([décision technique 10](../deliverables_register/technical_decisions/decision_10_v1-scope.md)). Ce qui est déployé en V1 est décrit dans `07_choix_technologiques.md`.
 
 ```mermaid
 flowchart TD
@@ -16,9 +16,9 @@ flowchart TD
     mobile --> gw
     dns --> gw
 
-    gw["Application Gateway + WAF · conditionnel<br/>TLS · OWASP · seule entrée publique"]
+    gw["Application Gateway + WAF<br/>TLS · OWASP · seule entrée publique"]
 
-    subgraph vnet["VNet privé Azure · Belgium Central · conditionnel"]
+    subgraph vnet["VNet privé Azure · Belgium Central"]
         subgraph apps["Subnet apps"]
             api["API Go - Ogen"]
             ia["Microservice IA Python<br/>reconnaissance faciale · interne"]

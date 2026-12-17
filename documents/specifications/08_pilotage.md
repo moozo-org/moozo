@@ -50,7 +50,7 @@ Mise en production avec les premiers utilisateurs (≈ 10 événements/mois). Ar
 | Email transactionnel | Brevo | Free (300 / jour) | 0 € |
 | Total estimatif |  |  | ≈ 19 à 38 € |
 
-> **Changement de plan (V1, 27/11/2026)** : mêmes changements qu'en phase 0. Les endpoints privés ne sont plus prévus au lancement : ils deviennent conditionnels (pentest, conformité).
+> **Changement de plan (V1, 27/11/2026)** : mêmes changements qu'en phase 0. Les endpoints privés ne sont plus prévus au lancement : ils font partie de la VFinale, architecture cible pour une mise en production réelle avec des utilisateurs, hors périmètre du projet (qui s'arrête à la V2).
 
 ### Phase 2 - Croissance
 

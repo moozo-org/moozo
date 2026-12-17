@@ -196,9 +196,9 @@ Le domaine pourra ensuite pointer vers les services hébergés sur Azure, notamm
 
 L’infrastructure de Moozo repose entièrement sur Azure. Les services applicatifs — l’API Go et le microservice de reconnaissance faciale — sont conteneurisés et exécutés sur Azure Container Apps. Le point d’entrée public est l’Application Gateway, équipée d’un pare-feu applicatif (WAF), qui assure la terminaison TLS et le routage vers l’API. Les composants applicatifs, la base de données, le stockage et les secrets sont déployés dans un réseau virtuel privé (VNet) et accessibles uniquement par liaisons privées (Private Link). L’infrastructure est décrite et déployée en Infrastructure as Code avec Terraform.
 
-> **Changement de plan (V1, 27/11/2026)** : cette section décrit l'architecture cible. La V1 déployée est plus légère : l'API est exposée par l'ingress HTTPS natif de Container Apps, sans Application Gateway, sans WAF et sans VNet ; la base, le stockage et Key Vault sont joints sur leurs points d'accès publics, en TLS, avec identité managée. Le réseau privé n'est ajouté en VFinale que si le pentest ou une exigence de conformité le justifie. Le tableau ci-dessous résume ce qui est en place par version. Voir la [décision technique 10](../deliverables_register/technical_decisions/decision_10_v1-scope.md).
+> **Changement de plan (V1, 27/11/2026)** : cette section décrit l'architecture cible. La V1 déployée est plus légère : l'API est exposée par l'ingress HTTPS natif de Container Apps, sans Application Gateway, sans WAF et sans VNet ; la base, le stockage et Key Vault sont joints sur leurs points d'accès publics, en TLS, avec identité managée. Le projet s'arrête à la V2 ; la VFinale est l'architecture cible pour une mise en production réelle avec des utilisateurs, hors périmètre du projet, avec Application Gateway + WAF, VNet privé et private endpoints. Le tableau ci-dessous résume ce qui est en place par version. Voir la [décision technique 10](../deliverables_register/technical_decisions/decision_10_v1-scope.md).
 
-| Brique | V1 (en place, 27/11/2026) | V2 (prod, 28/02/2027) | VFinale (30/06/2027) |
+| Brique | V1 (en place, 27/11/2026) | V2 (prod 28/02/2027, dernière version livrée) | VFinale (hors périmètre du projet) |
 |---|---|---|---|
 | Région | Belgium Central (Atlas : Pays-Bas) | Identique | Identique |
 | Infrastructure as Code | Terraform, état distant dans un Blob, destruction et reconstruction testées | Dev et prod issus du même code | Identique |
@@ -211,7 +211,7 @@ L’infrastructure de Moozo repose entièrement sur Azure. Les services applicat
 | Registre d'images | Azure Container Registry Basic | Identique | Analyse des images dans la CI |
 | CI/CD | Déploiement par scripts depuis un poste | GitHub Actions + OIDC, sans secret Azure | Déploiement progressif |
 | Observabilité | Log Analytics (30 jours), budget | Alertes et tableau de bord | Règles de détection |
-| Passerelle, WAF, VNet, Private Link | Non | Non | Conditionnel (pentest, conformité) |
+| Passerelle, WAF, VNet, Private Link | Non | Non | Oui |
 | Biométrie | Non activée | Désactivée pour les vrais utilisateurs | Consentement, clé gérée par le client, purge |
 
 Caractéristiques principales :
