@@ -4,7 +4,7 @@ Section « Infra » du T-LAW : textes applicables à l’hébergement de Moozo, 
 
 Statut : proposition de l’équipe infra (Mehdi). Les points marqués **[à confirmer]** sont à valider avec le DPO et l’avocate.
 
-Versions : **V1** = infrastructure de développement déployée le 27/11/2026, **V2** = production du 28/02/2027, **VFinale** = infrastructure durcie du 30/06/2027.
+Versions : **V1** = infrastructure de développement déployée le 27/11/2026, **V2** = production du 28/02/2027 (MVP le 07/02/2027), dernière version livrée par le projet, **VFinale** = architecture cible pour une mise en production réelle avec des utilisateurs, hors périmètre du projet (qui s'arrête à la V2).
 
 ## Où sont hébergées les données
 
@@ -22,7 +22,7 @@ Toutes les données au repos sont dans l’Union européenne. Microsoft, MongoDB
 | Texte | Ce qu’il impose à l’infra | Statut |
 |---|---|---|
 | RGPD, art. 5 | Minimisation, limitation de la conservation, intégrité et confidentialité | Durées proposées dans la note données ; à appliquer techniquement (purges) |
-| RGPD, art. 9 | La reconnaissance faciale traite des données biométriques, interdites sauf consentement explicite | Fonction non activée pour de vrais utilisateurs avant la VFinale |
+| RGPD, art. 9 | La reconnaissance faciale traite des données biométriques, interdites sauf consentement explicite | Fonction non activée pour de vrais utilisateurs dans le projet (V2) ; conditions d’activation en VFinale |
 | RGPD, art. 17 | Droit à l’effacement, y compris dans les copies (sauvegardes, journaux) | Procédure à écrire et tester |
 | RGPD, art. 28 | Contrat de sous-traitance (DPA) avec chaque hébergeur | DPA standard de Microsoft, MongoDB, Brevo et Stripe ; à recenser **[à confirmer]** |
 | RGPD, art. 32 | Sécurité adaptée au risque : chiffrement, contrôle d’accès, restauration testée | Chiffrement en transit et au repos en place ; restauration pas encore testée |
@@ -41,7 +41,7 @@ Même méthode que le registre des risques (`deliverables_register/risk_manageme
 
 | ID | Titre | Description | Probabilité | Impact | Score | Plan d’action |
 |---|---|---|:-:|:-:|:-:|---|
-| RJ-I1 | **Biométrie sans base légale** | La reconnaissance faciale est activée pour de vrais invités sans consentement explicite ni AIPD. | 2 | 5 | **10** | Fonction désactivée pour les vrais utilisateurs jusqu’à la VFinale ; consentement séparé, AIPD validée avant activation. |
+| RJ-I1 | **Biométrie sans base légale** | La reconnaissance faciale est activée pour de vrais invités sans consentement explicite ni AIPD. | 2 | 5 | **10** | Fonction désactivée pour les vrais utilisateurs dans le projet (démo sur nos propres visages, avec consentement) ; consentement séparé, AIPD validée avant activation. |
 | RJ-I2 | **Conservation au-delà des durées annoncées** | Photos, empreintes faciales ou comptes gardés sans limite faute de purge automatique, y compris dans les sauvegardes et le stockage « soft delete ». | 4 | 4 | **16** | Règles de cycle de vie Blob, index TTL dans MongoDB, purge à la fin de l’événement, durées des sauvegardes alignées. |
 | RJ-I3 | **Perte de données sans sauvegarde** | Atlas M0 n’a pas de sauvegarde automatique : une suppression ou une corruption est définitive (manquement à l’art. 32). | 3 | 4 | **12** | Passer sur une offre avec sauvegardes (Flex ou M10) avant la V2, tester une restauration. |
 | RJ-I4 | **Accès par une autorité étrangère** | Microsoft et MongoDB sont soumis au Cloud Act malgré un hébergement dans l’UE. | 1 | 4 | **4** | Hébergement UE, chiffrement, clé gérée par le client pour la biométrie en VFinale, mention dans la politique de confidentialité. |
@@ -96,14 +96,18 @@ Durées de conservation proposées (à valider en équipe et avec le DPO) : self
 - Reconnaissance faciale désactivée pour les vrais utilisateurs.
 - Alertes actives (disponibilité, erreurs, accès au coffre).
 - Liste des sous-traitants et de leurs DPA.
-- En-tête HSTS sur le front et l’API.
+- En-tête HSTS sur l’API (ajouté par le backend). Sur le front, HSTS demande Front Door ou Static Web Apps : VFinale.
 
-### VFinale (30/06/2027)
+### VFinale (mise en production réelle, hors périmètre du projet)
+
+Conditions à remplir avant d’ouvrir l’application à de vrais utilisateurs :
+
 
 - AIPD validée, consentement explicite, activation de la reconnaissance faciale.
 - Vecteurs chiffrés par une clé gérée par le client.
 - Purge automatique des données biométriques et procédure d’effacement testée (base, Blob, journaux, sauvegardes).
-- Accès à Atlas restreint (liste d’IP ou liaison privée).
+- Accès à Atlas restreint (liaison privée, Atlas M10) et réseau privé derrière une Application Gateway avec WAF.
+- En-tête HSTS sur le front (Front Door ou Static Web Apps).
 - Journalisation des accès aux données biométriques et règles de détection.
 
 ## 6. Recommandation infra
