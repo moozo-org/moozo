@@ -8,13 +8,17 @@ flowchart TD
     mobile["App mobile - Flutter"]
     dns["Registrar - DNS"]
 
+    host["Hébergement du front<br/>Static Web Apps ou Front Door · HSTS"]
+
+    dns --> host
+    host --> web
     web --> gw
     mobile --> gw
     dns --> gw
 
-    gw["Application Gateway + WAF<br/>TLS · OWASP · seule entrée publique"]
+    gw["Application Gateway + WAF · conditionnel<br/>TLS · OWASP · seule entrée publique"]
 
-    subgraph vnet["VNet privé Azure"]
+    subgraph vnet["VNet privé Azure · Belgium Central · conditionnel"]
         subgraph apps["Subnet apps"]
             api["API Go - Ogen"]
             ia["Microservice IA Python<br/>reconnaissance faciale · interne"]
@@ -32,8 +36,8 @@ flowchart TD
     api --> peblob
     api --> pekv
 
-    mongo["MongoDB Atlas"]
-    blob["Blob Storage<br/>photos · vecteurs chiffrés par clé client"]
+    mongo["MongoDB Atlas · Pays-Bas<br/>M10 ou plus pour le private endpoint"]
+    blob["Blob Storage<br/>photos · vecteurs chiffrés par clé client<br/>(ou Atlas M10, à décider)"]
     kv["Key Vault<br/>secrets · clé client"]
     pemongo --> mongo
     peblob --> blob
@@ -65,7 +69,7 @@ flowchart TD
     classDef app fill:#e2f4ec,stroke:#2f9e73,color:#0d4a33
     classDef private fill:#ecebfa,stroke:#5b4fc4,color:#2a2470
     classDef obs fill:#e3eefa,stroke:#3b8be0,color:#1b3a63
-    class web,mobile,dns,slack,comm,stripe public
+    class web,mobile,dns,host,slack,comm,stripe public
     class gw gateway
     class api,ia app
     class pemongo,peblob,pekv,mongo,blob,kv private
@@ -78,9 +82,10 @@ flowchart TD
 |---|---|
 | Application Gateway + WAF | Seule entrée publique : termine le TLS, filtre les attaques courantes (OWASP), route vers l'API |
 | VNet privé | Subnet des applications et subnet des private endpoints ; aucun autre service n'a d'adresse publique |
-| Private endpoints | Accès privé à MongoDB, au stockage et au Key Vault, sans passer par Internet |
+| Private endpoints | Accès privé à MongoDB, au stockage et au Key Vault, sans passer par Internet ; le private endpoint Atlas demande un cluster M10 ou plus |
+| Hébergement du front | Static Web Apps ou Front Door, pour le domaine et l'en-tête HSTS |
 | Microservice IA Python | Reconnaissance faciale, appelé seulement par l'API, activé avec consentement explicite |
-| Clé gérée par le client | Chiffre les vecteurs biométriques ; purge automatique à la fin de l'événement |
+| Clé gérée par le client | Chiffre les vecteurs biométriques (Blob chiffré par notre clé, ou Atlas M10 : décision à prendre en mars avec l'IA) ; purge automatique à la fin de l'événement |
 | Defender for Cloud | Recommandations de sécurité traitées ou refusées par écrit |
 | Règles de détection | Cinq règles KQL (authentification, coffre, 5xx, blob, rôles), vérifiées avec le pentest |
 | Déploiement progressif | Révisions 10 % → 50 % → 100 %, avec retour arrière |

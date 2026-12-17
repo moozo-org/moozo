@@ -13,10 +13,11 @@ flowchart TD
         acr["Container Registry"]
     end
 
-    subgraph envs["rg-moozo-dev et rg-moozo-prod · même code Terraform"]
-        web["Front statique"]
+    subgraph envs["rg-moozo-dev et rg-moozo-prod · Belgium Central · même code Terraform"]
+        web["Front statique Storage<br/>HTTPS"]
         subgraph cae["Container Apps Environment"]
-            api["API Go"]
+            api["API Go<br/>ingress public HTTPS"]
+            ia["Microservice IA Python<br/>ingress interne · désactivé pour les vrais utilisateurs"]
         end
         id["Identité managée"]
         kv["Key Vault<br/>MongoDB · Brevo · Stripe"]
@@ -29,7 +30,7 @@ flowchart TD
         alert["Alertes<br/>5xx · temps de réponse"]
     end
 
-    atlas["MongoDB Atlas<br/>dev M0 · prod payant avec sauvegarde"]
+    atlas["MongoDB Atlas · Pays-Bas<br/>dev M0 · prod Flex avec sauvegarde"]
 
     subgraph ext["Intégrations externes"]
         brevo["Brevo<br/>email"]
@@ -46,10 +47,12 @@ flowchart TD
     api --- id
     id --> kv
     id --> blob
-    api --> atlas
+    api -->|HTTPS interne| ia
+    api -->|TLS| atlas
     api --> brevo
     stripe -->|webhook| api
     api -.-> ai
+    ia -.-> ai
     ai --> law
     law --> alert
 
@@ -66,7 +69,7 @@ flowchart TD
     classDef obsc fill:#e3eefa,stroke:#3b8be0,color:#1b3a63
     class user,dns,web,brevo,stripe public
     class gh ci
-    class api app
+    class api,ia app
     class state,acr,id,kv,blob,atlas private
     class law,ai,alert obsc
 ```
@@ -77,7 +80,9 @@ flowchart TD
 |---|---|
 | GitHub Actions + OIDC | Un commit sur `develop` part en ligne sans intervention ; une PR sur `infra` affiche le `terraform plan`, appliqué au merge ; aucun secret Azure stocké dans GitHub |
 | Environnements `dev` et `prod` | Même code Terraform, variables différentes ; la production demande une approbation manuelle |
-| Atlas payant (prod) | Base de production séparée, avec sauvegarde automatique |
+| Atlas Flex (prod) | Base de production séparée, avec sauvegarde automatique ; le dev reste en M0 |
+| Microservice IA | Déployé dans Container Apps avec un ingress interne, appelé seulement par l'API en HTTPS ; la reconnaissance faciale reste désactivée pour les vrais utilisateurs |
+| Front | Toujours servi par le site statique Storage ; l'en-tête HSTS demande de passer par Front Door ou Static Web Apps |
 | Brevo | E-mails transactionnels (codes, invitations RSVP) ; clé API dans le Key Vault |
 | Stripe | Paiement des prestations ; webhook avec vérification de signature |
 | Application Insights + alertes | Erreurs 5xx, temps de réponse dégradé, notification par e-mail |
@@ -89,6 +94,7 @@ flowchart TD
 
 - Les déploiements passent par GitHub Actions au lieu des scripts lancés depuis un poste.
 - Un environnement de production apparaît à côté du `dev`, avec sa propre base et son propre domaine.
+- Le microservice IA est déployé, en interne seulement.
 - Brevo, Stripe et Application Insights sont ajoutés ; les nouveaux secrets vont dans le Key Vault.
 - Les sauvegardes sont mises en place et une restauration est testée.
 - La reconnaissance faciale reste désactivée pour les utilisateurs réels, en attendant les mesures RGPD de la version finale.

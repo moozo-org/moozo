@@ -19,25 +19,26 @@ flowchart TD
         end
         id["Identité managée<br/>id-moozo-api-dev"]
         kv["Key Vault<br/>kv-moozo-dev-89vb · secret mongodb-uri"]
-        blob["Stockage photos<br/>stmoozodata89vb · photos · floorplans"]
-        law["Log Analytics<br/>law-moozo-dev · 30 jours"]
+        blob["Stockage photos<br/>stmoozodata89vb · photos · floorplans<br/>Cool à 30 jours · suppression réversible 7 jours"]
+        law["Log Analytics<br/>law-moozo-dev · 30 jours · 0,15 Go par jour"]
     end
 
-    atlas["MongoDB Atlas<br/>M0 gratuit · Azure Europe West"]
+    atlas["MongoDB Atlas<br/>M0 gratuit · Europe West (Pays-Bas)<br/>accès ouvert 0.0.0.0/0 · sans sauvegarde"]
     budget["Budget d'abonnement<br/>10 USD · alertes 50/80/100 %"]
 
     dev --> state
     dev --> acr
     dev --> web
-    user --> web
-    user --> api
+    user -->|HTTPS · TLS 1.2| web
+    user -->|HTTPS · CORS front| api
+    user -->|HTTPS · CORS front| blob
     acr -->|image| api
     api --- id
     id -->|lecture des secrets| kv
     id -->|pull des images| acr
     id -->|lecture/écriture| blob
-    api --> atlas
-    api -.-> law
+    api -->|TLS| atlas
+    cae -.->|logs| law
 
     style shared fill:#ffffff,stroke:#8a7a72,stroke-dasharray:6 4
     style rgdev fill:#ffffff,stroke:#8a7a72,stroke-dasharray:6 4
@@ -62,12 +63,14 @@ flowchart TD
 | Container Registry (`crmoozoshared89vb`) | Stocke les images de l'API ; compte administrateur désactivé |
 | Identité managée (`id-moozo-api-dev`) | Permet à l'API de lire le Key Vault, de tirer les images et d'écrire les photos, sans mot de passe |
 | Key Vault (`kv-moozo-dev-89vb`) | Garde la chaîne de connexion MongoDB |
-| Stockage photos (`stmoozodata89vb`) | Conteneurs privés `photos` et `floorplans`, suppression réversible 7 jours |
-| MongoDB Atlas M0 | Base de données gratuite, sans sauvegarde, ouverte à toutes les adresses IP |
-| Log Analytics (`law-moozo-dev`) | Logs de l'API, plafond de 0,15 Go par jour |
+| Stockage photos (`stmoozodata89vb`) | Conteneurs privés `photos` et `floorplans`, HTTPS et TLS 1.2 obligatoires, passage en tier Cool à 30 jours, suppression réversible 7 jours |
+| MongoDB Atlas M0 | Base de données gratuite en Europe West (Pays-Bas), sans sauvegarde, ouverte à toutes les adresses IP (connexion toujours en TLS) |
+| Log Analytics (`law-moozo-dev`) | Logs de l'environnement Container Apps, conservés 30 jours, plafond de 0,15 Go par jour |
 | Budget | 10 USD par mois sur l'abonnement, alertes par e-mail |
 | État Terraform (`stmoozoshared89vb`) | État partagé, authentification Entra ID, versioning |
 
 ## Ce qui change par rapport à la version précédente
 
 Première version déployée de façon reproductible : l'infrastructure montée à la main en octobre (V0 rapide) est remplacée par du Terraform. L'environnement `dev` a été détruit puis reconstruit entièrement pour le prouver. Les déploiements de l'API et du front se font encore depuis un poste, avec `scripts/deploy-api.sh` et `scripts/deploy-web.sh`.
+
+Pas encore en place dans cette version : le microservice IA, la clé Brevo (prévue dans le Terraform comme variable facultative, mais pas renseignée : le Key Vault ne contient que la chaîne MongoDB), le paiement Stripe, les alertes et l'en-tête HSTS (impossible sur le site statique d'un compte de stockage).
