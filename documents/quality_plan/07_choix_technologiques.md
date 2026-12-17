@@ -196,23 +196,24 @@ Le domaine pourra ensuite pointer vers les services hébergés sur Azure, notamm
 
 L’infrastructure de Moozo repose entièrement sur Azure. Les services applicatifs — l’API Go et le microservice de reconnaissance faciale — sont conteneurisés et exécutés sur Azure Container Apps. Le point d’entrée public est l’Application Gateway, équipée d’un pare-feu applicatif (WAF), qui assure la terminaison TLS et le routage vers l’API. Les composants applicatifs, la base de données, le stockage et les secrets sont déployés dans un réseau virtuel privé (VNet) et accessibles uniquement par liaisons privées (Private Link). L’infrastructure est décrite et déployée en Infrastructure as Code avec Terraform.
 
-> **Changement de plan (V1, 27/11/2026)** : cette section décrit l'architecture cible. La V1 déployée est plus légère : l'API est exposée par l'ingress HTTPS natif de Container Apps, sans Application Gateway, sans WAF et sans VNet ; la base, le stockage et Key Vault sont joints sur leurs points d'accès publics, en TLS, avec identité managée. Le projet s'arrête à la V2 ; la VFinale est l'architecture cible pour une mise en production réelle avec des utilisateurs, hors périmètre du projet, avec Application Gateway + WAF, VNet privé et private endpoints. Le tableau ci-dessous résume ce qui est en place par version. Voir la [décision technique 10](../deliverables_register/technical_decisions/decision_10_v1-scope.md).
+> **Changement de plan (V1, 27/11/2026)** : cette section décrit l'architecture cible. La V1 déployée est plus légère : l'API est exposée par l'ingress HTTPS natif de Container Apps, sans Application Gateway, sans WAF et sans VNet ; la base, le stockage et Key Vault sont joints sur leurs points d'accès publics, en TLS, avec identité managée. Le projet s'arrête à la V2.5 ; la VFinale est l'architecture cible pour une mise en production réelle avec des utilisateurs, hors périmètre du projet, avec Application Gateway + WAF, VNet privé et private endpoints. Le tableau ci-dessous résume ce qui est en place par version. Voir la [décision technique 10](../deliverables_register/technical_decisions/decision_10_v1-scope.md).
 
-| Brique | V1 (en place, 27/11/2026) | V2 (prod 28/02/2027, dernière version livrée) | VFinale (hors périmètre du projet) |
-|---|---|---|---|
-| Région | Belgium Central (Atlas : Pays-Bas) | Identique | Identique |
-| Infrastructure as Code | Terraform, état distant dans un Blob, destruction et reconstruction testées | Dev et prod issus du même code | Identique |
-| Environnements | Dev uniquement | Dev + prod | Identique |
-| Front web | Site statique Storage, HTTPS | Domaine personnalisé | Static Web Apps ou Front Door si besoin |
-| API Go | Container Apps, ingress HTTPS natif | Identique | Identique |
-| Microservice IA | Pas encore déployé | Container Apps, ingress interne | Identique |
-| Base de données | Atlas M0, accès ouvert à toutes les IP (TLS obligatoire) | Offre avec sauvegardes (Flex) | Accès restreint |
-| Secrets | Key Vault + identités managées | Identique | Rotation testée |
-| Registre d'images | Azure Container Registry Basic | Identique | Analyse des images dans la CI |
-| CI/CD | Déploiement par scripts depuis un poste | GitHub Actions + OIDC, sans secret Azure | Déploiement progressif |
-| Observabilité | Log Analytics (30 jours), budget | Alertes et tableau de bord | Règles de détection |
-| Passerelle, WAF, VNet, Private Link | Non | Non | Oui |
-| Biométrie | Non activée | Désactivée pour les vrais utilisateurs | Consentement, clé gérée par le client, purge |
+| Brique | V1 (en place, 27/11/2026) | V2 (07/02/2027, fin du Sprint 2) | V2.5 (fin du Sprint 3, dernière version du projet) | VFinale (hors périmètre du projet) |
+|---|---|---|---|---|
+| Région | Belgium Central (Atlas : Pays-Bas) | Identique | Identique | Identique |
+| Infrastructure as Code | Terraform, état distant dans un Blob, destruction et reconstruction testées | Dev et prod issus du même code | Identique | Identique |
+| Environnements | Dev uniquement | Dev + prod | Identique | Identique |
+| Front web | Site statique Storage, HTTPS | Domaine personnalisé | Identique | Front Door ou Static Web Apps, avec HSTS |
+| API Go | Container Apps, ingress HTTPS natif | Identique | En-tête HSTS | Derrière l'Application Gateway |
+| Microservice IA | Pas encore déployé | Container Apps, ingress interne | Identique | Dans le VNet |
+| Base de données | Atlas M0, accès ouvert à toutes les IP (TLS obligatoire) | Offre avec sauvegardes (Flex) | Identique | Atlas M10, accès privé |
+| Secrets | Key Vault + identités managées | Identique | Rotation testée ; clé gérée par le client pour les vecteurs | Identique |
+| Registre d'images | Azure Container Registry Basic | Identique | Analyse des images dans la CI | Identique |
+| CI/CD | Déploiement par scripts depuis un poste | GitHub Actions + OIDC, sans secret Azure | Déploiement progressif avec retour arrière | Identique |
+| Observabilité | Log Analytics (30 jours), budget | Alertes de base | Application Insights, alertes 5xx et temps de réponse, règles de détection, Defender for Cloud gratuit | Identique |
+| Accès | Rôles Azure | Identique | MFA pour tous, revue des rôles | Identique |
+| Passerelle, WAF, VNet, Private Link | Non | Non | Non | Oui |
+| Biométrie | Non activée | Démo sur nos propres visages, avec consentement | AIPD, consentement explicite, purge automatique, effacement testé | Identique |
 
 Caractéristiques principales :
 

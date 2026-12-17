@@ -1,6 +1,6 @@
 # Architecture technique cible (version finale)
 
-VFinale : architecture cible pour une mise en production réelle avec des utilisateurs, hors périmètre du projet (qui s'arrête à la V2), en région Belgium Central ([décision technique 10](../deliverables_register/technical_decisions/decision_10_v1-scope.md)). Ce qui est déployé en V1 est décrit dans `07_choix_technologiques.md`.
+VFinale : architecture cible pour une mise en production réelle avec des utilisateurs, hors périmètre du projet (qui s'arrête à la V2.5), en région Belgium Central ([décision technique 10](../deliverables_register/technical_decisions/decision_10_v1-scope.md)). Ce qui est déployé en V1 est décrit dans `07_choix_technologiques.md`.
 
 ```mermaid
 flowchart TD
