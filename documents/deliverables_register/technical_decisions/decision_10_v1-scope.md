@@ -39,4 +39,5 @@ Le tableau des ressources (`08_pilotage.md`) prévoit déjà l'ingress natif au 
 
 - La liste d'accès Atlas reste ouverte à toutes les IP (protégée par TLS et un utilisateur limité) : Container Apps en Consumption n'a pas d'adresse de sortie fixe.
 - La CI/CD (mission prête, non lancée) devient un objectif de la V2.
+- La protection contre la purge du Key Vault est désactivée en V1 (dev), avec une suppression réversible de 7 jours, pour pouvoir détruire puis reconstruire l'environnement sous le même nom. Le plan de déploiement Azure (§3.2) la prévoyait activée : elle le sera sur le Key Vault de production en V2.
 - Documents mis à jour : `07_choix_technologiques.md` (encadrés et tableau V1 / V2 / version finale), `08_pilotage.md`.
