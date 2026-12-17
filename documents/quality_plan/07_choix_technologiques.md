@@ -218,7 +218,7 @@ Caractéristiques principales :
 
 - **Exposition** : un seul point d’entrée public (Application Gateway + WAF). Aucun autre service n’expose d’adresse publique.
 - **Communication interne** : authentification entre services par identité managée (Managed Identity) et contrôle d’accès RBAC. Les secrets sont centralisés dans Azure Key Vault.
-- **Microservice IA** : déployé en interne au VNet et appelé uniquement par l’API. Les photos sont chiffrées au repos et hébergées en région France.
+- **Microservice IA** : déployé en interne au VNet et appelé uniquement par l’API. Les photos sont chiffrées au repos et hébergées dans l’Union européenne (Belgium Central).
 - **Paiements** : délégués à Stripe.
 
 ### Vue d’ensemble
@@ -229,7 +229,7 @@ Diagramme source : [technical_architecture.md](../diagrams/technical_architectur
 
 ### Segmentation réseau (VNet)
 
-Région : France Central. VNet 10.20.0.0/16 segmenté par sous-réseaux, chacun doté de son groupe de sécurité réseau (NSG).
+Région : Belgium Central (voir la [décision technique 07](../deliverables_register/technical_decisions/decision_07_azure-region.md)). VNet 10.20.0.0/16 segmenté par sous-réseaux, chacun doté de son groupe de sécurité réseau (NSG).
 
 | **Sous-réseau** | **CIDR** | **Rôle** | **Contenu** |
 |----|----|----|----|
@@ -254,6 +254,8 @@ Des zones DNS privées associées au VNet font résoudre les noms managés vers 
 
 L’API et le microservice IA sont instrumentés via Application Insights (logs, métriques et traces), centralisés dans un espace de travail Log Analytics. Les alertes Azure Monitor sont routées vers Slack et réparties par catégorie : sécurité, ressources et disponibilité. Les sauvegardes reposent sur les snapshots planifiés de MongoDB Atlas et le soft-delete avec versioning du Blob Storage.
 
+> **Changement de plan (V1, 27/11/2026)** : en V1, la base est sur l’offre gratuite Atlas M0, qui ne propose **aucune sauvegarde**. Le Blob a une suppression réversible de 7 jours, sans versioning. Les logs vont dans Log Analytics (30 jours), sans Application Insights ni alertes. Les sauvegardes de la base (offre Flex ou supérieure), une restauration testée et les alertes arrivent en V2. Voir la [décision technique 10](../deliverables_register/technical_decisions/decision_10_v1-scope.md).
+
 ### Sécurité & moindre privilège (points de contrôle)
 
 | **Flux** | **Contrôle** |
@@ -261,7 +263,7 @@ L’API et le microservice IA sont instrumentés via Application Insights (logs,
 | Internet → API | Application Gateway + WAF (OWASP), TLS, seule entrée publique. |
 | API → Key Vault / Blob / MongoDB | Private Link + Managed Identity : pas de secret en clair, pas de trafic Internet. |
 | API → microservice IA | Interne au VNet uniquement, jamais exposé ; appel restreint à l’API. |
-| Photos / données biométriques | Chiffrement au repos (Blob), région France, durée de conservation limitée. |
+| Photos / données biométriques | Chiffrement au repos (Blob), hébergement dans l’Union européenne (Belgium Central), durée de conservation limitée. |
 | Paiements | Délégués à Stripe. |
 | Secrets | Azure Key Vault, injectés au runtime via Managed Identity ; rien en clair dans git. |
 | Firewall réseau | NSG deny par défaut par sous-réseau ; seuls les flux nécessaires sont autorisés. |
