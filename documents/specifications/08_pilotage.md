@@ -25,7 +25,7 @@ Phase de construction. Le développement se fait en local (docker-compose : API,
 | Email transactionnel | Brevo | Free (300 / jour) | 0 € |
 | Total estimatif |  |  | ≈ 5 à 6 € |
 
-> **Changement de plan (V1, 27/11/2026)** : le front est servi par le site statique d'un compte de stockage (Static Web Apps n'est pas disponible dans les régions autorisées par l'abonnement), le registre est Azure Container Registry dès le départ, et il n'y a ni Application Gateway ni endpoints privés. Les ressources sont en Belgium Central. Voir la section Architecture de [07_choix_technologiques.md](../quality_plan/07_choix_technologiques.md).
+> **Changement de plan (V1, 27/11/2026)** : le front est servi par le site statique d'un compte de stockage (Static Web Apps n'est pas disponible dans les régions autorisées par l'abonnement), le registre est Azure Container Registry dès le départ, et il n'y a ni Application Gateway ni endpoints privés. Les ressources sont en Belgium Central. Voir la section Architecture de [07_choix_technologiques.md](../quality_plan/07_choix_technologiques.md) et les décisions techniques [07](../deliverables_register/technical_decisions/decision_07_azure-region.md) à [10](../deliverables_register/technical_decisions/decision_10_v1-scope.md).
 
 ### Phase 1 - Lancement / MVP
 

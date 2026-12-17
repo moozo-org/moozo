@@ -124,13 +124,13 @@ Ce choix est aussi motivé par la montée en compétence. Moozo est un projet de
 
 Enfin, Azure reste un choix cohérent pour une application destinée à des utilisateurs français, car il permet d’héberger les ressources dans des régions proches, notamment en France ou en Europe. Cela permet de limiter la latence et de mieux maîtriser la localisation des données, un sujet de plus en plus pris en compte dans les projets numériques.
 
-> **Changement de plan (V1, 27/11/2026)** : les ressources sont en **Belgium Central** et non en France Central. La politique Azure de l'abonnement étudiant n'autorise que cinq régions (Espagne, Pologne, Suisse, Danemark, Belgique) ; Belgium Central est la plus proche et propose tous les services utilisés. Les données restent dans l'Union européenne.
+> **Changement de plan (V1, 27/11/2026)** : les ressources sont en **Belgium Central** et non en France Central. La politique Azure de l'abonnement étudiant n'autorise que cinq régions (Espagne, Pologne, Suisse, Danemark, Belgique) ; Belgium Central est la plus proche et propose tous les services utilisés. Les données restent dans l'Union européenne. Voir la [décision technique 07](../deliverables_register/technical_decisions/decision_07_azure-region.md).
 
 #### Azure Static Web Apps
 
 Azure Static Web Apps est utilisé pour héberger le frontend web de Moozo. Cette interface permet aux utilisateurs d’accéder aux fonctionnalités de la plateforme depuis un navigateur, selon leur rôle : invité, organisateur, prestataire ou administrateur. Le service est adapté à une application React TS, avec un déploiement simple depuis GitHub, la gestion du HTTPS et la possibilité d’associer un nom de domaine personnalisé.
 
-> **Changement de plan (V1, 27/11/2026)** : Static Web Apps n'est disponible dans aucune des régions autorisées par l'abonnement. En V1, le front est servi en HTTPS par le site statique d'un compte de stockage Azure (`stmoozoweb`). Static Web Apps ou Front Door restent envisagés plus tard, notamment pour ajouter des en-têtes de sécurité (HSTS).
+> **Changement de plan (V1, 27/11/2026)** : Static Web Apps n'est disponible dans aucune des régions autorisées par l'abonnement. En V1, le front est servi en HTTPS par le site statique d'un compte de stockage Azure (`stmoozoweb`). Static Web Apps ou Front Door restent envisagés plus tard, notamment pour ajouter des en-têtes de sécurité (HSTS). Voir la [décision technique 08](../deliverables_register/technical_decisions/decision_08_front-hosting.md).
 
 #### Azure Container Apps
 
@@ -160,7 +160,7 @@ Azure Container Registry devient surtout pertinent si Moozo évolue vers une app
 
 Le choix retenu est donc progressif : GitHub Container Registry pour le développement, le MVP et le déploiement du projet, puis Azure Container Registry en évolution possible si l’application devient un produit réellement exploité.
 
-> **Changement de plan (V1, 27/11/2026)** : Azure Container Registry (offre Basic) est utilisé dès la V1. Container Apps y tire les images avec son identité managée, sans mot de passe (utilisateur admin désactivé), ce qui évite de stocker un jeton GitHub dans Azure.
+> **Changement de plan (V1, 27/11/2026)** : Azure Container Registry (offre Basic) est utilisé dès la V1. Container Apps y tire les images avec son identité managée, sans mot de passe (utilisateur admin désactivé), ce qui évite de stocker un jeton GitHub dans Azure. Voir la [décision technique 09](../deliverables_register/technical_decisions/decision_09_container-registry.md).
 
 #### Azure CDN / Front Door
 
@@ -196,7 +196,7 @@ Le domaine pourra ensuite pointer vers les services hébergés sur Azure, notamm
 
 L’infrastructure de Moozo repose entièrement sur Azure. Les services applicatifs — l’API Go et le microservice de reconnaissance faciale — sont conteneurisés et exécutés sur Azure Container Apps. Le point d’entrée public est l’Application Gateway, équipée d’un pare-feu applicatif (WAF), qui assure la terminaison TLS et le routage vers l’API. Les composants applicatifs, la base de données, le stockage et les secrets sont déployés dans un réseau virtuel privé (VNet) et accessibles uniquement par liaisons privées (Private Link). L’infrastructure est décrite et déployée en Infrastructure as Code avec Terraform.
 
-> **Changement de plan (V1, 27/11/2026)** : cette section décrit l'architecture cible. La V1 déployée est plus légère : l'API est exposée par l'ingress HTTPS natif de Container Apps, sans Application Gateway, sans WAF et sans VNet ; la base, le stockage et Key Vault sont joints sur leurs points d'accès publics, en TLS, avec identité managée. Le réseau privé n'est ajouté en VFinale que si le pentest ou une exigence de conformité le justifie. Le tableau ci-dessous résume ce qui est en place par version.
+> **Changement de plan (V1, 27/11/2026)** : cette section décrit l'architecture cible. La V1 déployée est plus légère : l'API est exposée par l'ingress HTTPS natif de Container Apps, sans Application Gateway, sans WAF et sans VNet ; la base, le stockage et Key Vault sont joints sur leurs points d'accès publics, en TLS, avec identité managée. Le réseau privé n'est ajouté en VFinale que si le pentest ou une exigence de conformité le justifie. Le tableau ci-dessous résume ce qui est en place par version. Voir la [décision technique 10](../deliverables_register/technical_decisions/decision_10_v1-scope.md).
 
 | Brique | V1 (en place, 27/11/2026) | V2 (prod, 28/02/2027) | VFinale (30/06/2027) |
 |---|---|---|---|
@@ -279,7 +279,7 @@ flowchart LR
   V --> P[Production]
 ```
 
-> **Changement de plan (V1, 27/11/2026)** : en V1, il n'y a qu'un environnement de développement, déployé par scripts (`scripts/deploy-api.sh`, `scripts/deploy-web.sh` du dépôt `infra`). La chaîne ci-dessous est la cible : le déploiement automatique depuis `develop` avec OIDC arrive en V2, l'environnement « staging » est remplacé par le dev, et les scans de sécurité sont ajoutés progressivement. Le Terraform de la V1 est organisé en deux racines, `shared/` et `dev/`, plutôt qu'en modules.
+> **Changement de plan (V1, 27/11/2026)** : en V1, il n'y a qu'un environnement de développement, déployé par scripts (`scripts/deploy-api.sh`, `scripts/deploy-web.sh` du dépôt `infra`). La chaîne ci-dessous est la cible : le déploiement automatique depuis `develop` avec OIDC arrive en V2, l'environnement « staging » est remplacé par le dev, et les scans de sécurité sont ajoutés progressivement. Le Terraform de la V1 est organisé en deux racines, `shared/` et `dev/`, plutôt qu'en modules. Voir la [décision technique 10](../deliverables_register/technical_decisions/decision_10_v1-scope.md).
 
 Une pull request sur develop ou main déclenche GitHub Actions : tests (Go, Python, React) et scans de sécurité (Gitleaks, Trivy, Checkov). Si tout passe, les images Docker sont construites et poussées dans le registre, puis Terraform provisionne l’infrastructure Azure et le déploiement va sur staging, avec validation manuelle avant la production. Aucun merge n’est autorisé si la CI échoue.
 
