@@ -1,7 +1,7 @@
 # Compte Rendu de Réunion
 
 **Date :** 6 novembre 2026
-**Heure :** 14h01 à 14h39 (CET)
+**Heure :** 14:01 à 14:39
 **Participants :** Grégoire, Mehdi, Pierre-Alexis, Paul, Kesavan, Serge
 **Absent :** Aucun
 
