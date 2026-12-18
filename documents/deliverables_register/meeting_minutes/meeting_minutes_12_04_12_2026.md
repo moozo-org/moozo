@@ -1,21 +1,13 @@
 # Compte Rendu de Réunion
 
-## Date et heure
-
 **Date :** 4 décembre 2026
-**Heure :** Non indiqué
-**Lieu :** Réunion en présentiel
+**Heure :** 16:00
+**Participants :** Grégoire, Mehdi, Pierre-Alexis, Paul, Kesavan, Serge
+**Absent :** Aucun
 
 ---
 
-## Participants
-
-**Présents :** Non indiqué
-**Absent :** Non indiqué
-
----
-
-## Points clés de la discussion
+## Points abordés
 
 ### Périmètre du MVP
 
@@ -58,7 +50,7 @@ Le même jour, une avocate est intervenue sur la légalité et la faisabilité d
 
 ---
 
-## Actions à mener
+## Répartition des actions
 
 - **Mehdi :** Mettre en place les PR pour l'infra (PR et commits) ; mettre à jour ClickUp en fonction de ce qui a été fait. Questions légales : conservation et suppression des données, protocoles de transfert entre le back et le front.
 
