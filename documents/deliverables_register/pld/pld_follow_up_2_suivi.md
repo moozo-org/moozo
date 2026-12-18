@@ -61,7 +61,7 @@
 | 2.8 | Paul | Change password API | 4 h | Terminé | 100 | 29/10/2026 | 11/12/2026 |  | Story « Mot de passe oublié » du cahier des charges |
 | 2.9 | Paul | Database seeding | – | Terminé | 100 | – | 30/10/2026 |  |  |
 | 2.10 | Paul | Auth integration tests | 6 h | En cours | 50 | 30/10/2026 | 07/02/2027 |  |  |
-| 2.11 | Paul | Auth middleware | 6 h | À faire | 0 | 22/10/2026 | 07/02/2027 | Non démarrée : début prévu le 22/10/2026 |  |
+| 2.11 | Paul | Auth middleware | 6 h | Terminé | 100 | 22/10/2026 | 18/12/2026 |  |  |
 | 2.12 | Paul | Api design | – | Approuvé | 100 | – | – |  | Co-responsable : Grégoire Vaillant |
 | 2.13 | Paul | Event model | 6 h | En cours | 50 | 09/11/2026 | 07/02/2027 |  |  |
 | 2.14 | Paul | Create event API | 4 h | À faire | 0 | 11/11/2026 | 07/02/2027 | Non démarrée : début prévu le 11/11/2026 |  |
@@ -70,17 +70,17 @@
 | 2.17 | Paul | Update event API | 4 h | À faire | 0 | 16/11/2026 | 07/02/2027 | Non démarrée : début prévu le 16/11/2026 |  |
 | 2.18 | Paul | Delete event API | 2 h | À faire | 0 | 17/11/2026 | 07/02/2027 | Non démarrée : début prévu le 17/11/2026 |  |
 | 2.19 | Paul | Link service to event | 8 h | À faire | 0 | 18/11/2026 | 07/02/2027 | Non démarrée : début prévu le 18/11/2026 |  |
-| 2.20 | Paul | OpenAPI docs | 6 h | À faire | 0 | 23/11/2026 | 07/02/2027 | Non démarrée : début prévu le 23/11/2026 |  |
-| 2.21 | Paul | Demo seed | 6 h | À faire | 0 | 25/11/2026 | 07/02/2027 | Non démarrée : début prévu le 25/11/2026 |  |
-| 2.22 | Paul | Service model | 6 h | À faire | 0 | 07/12/2026 | 07/02/2027 | Non démarrée : début prévu le 07/12/2026 |  |
+| 2.20 | Paul | OpenAPI docs | 6 h | Terminé | 100 | 23/11/2026 | 18/12/2026 |  |  |
+| 2.21 | Paul | Demo seed | 6 h | Terminé | 100 | 25/11/2026 | 18/12/2026 |  |  |
+| 2.22 | Paul | Service model | 6 h | Terminé | 100 | 07/12/2026 | 18/12/2026 |  |  |
 | 2.23 | Paul | Service CRUD API | 10 h | À faire | 0 | 08/12/2026 | 07/02/2027 | Non démarrée : début prévu le 08/12/2026 |  |
 | 2.24 | Paul | Service soft delete | 2 h | À faire | 0 | 11/12/2026 | 07/02/2027 | Non démarrée : début prévu le 11/12/2026 |  |
 | 2.25 | Paul | Service validation status | 6 h | À faire | 0 | 14/12/2026 | 07/02/2027 | Non démarrée : début prévu le 14/12/2026 |  |
 | 2.26 | Paul | Pause service | 2 h | À faire | 0 | 16/12/2026 | 07/02/2027 | Non démarrée : début prévu le 16/12/2026 |  |
 | 2.27 | Paul | Services seed and docs | 6 h | À faire | 0 | 17/12/2026 | 07/02/2027 | Non démarrée : début prévu le 17/12/2026 |  |
-| 2.28 | Paul | Guest access token | 8 h | À faire | 0 | 12/01/2027 | 07/02/2027 | Début prévu le 12/01/2027 |  |
+| 2.28 | Paul | Guest access token | 8 h | En cours | 50 | 12/01/2027 | 07/02/2027 |  |  |
 | 2.29 | Paul | Guest verify API | 4 h | À faire | 0 | 14/01/2027 | 07/02/2027 | Début prévu le 14/01/2027 |  |
-| 2.30 | Paul | Guest middleware | 4 h | À faire | 0 | 15/01/2027 | 07/02/2027 | Début prévu le 15/01/2027 |  |
+| 2.30 | Paul | Guest middleware | 4 h | Terminé | 100 | 15/01/2027 | 18/12/2026 |  |  |
 | 2.31 | Paul | Guests list API | 4 h | À faire | 0 | 16/01/2027 | 07/02/2027 | Début prévu le 16/01/2027 |  |
 | 2.32 | Paul | Seating plan API | 8 h | À faire | 0 | 19/01/2027 | 07/02/2027 | Début prévu le 19/01/2027 |  |
 | 2.33 | Paul | Photo upload API | 6 h | À faire | 0 | 21/01/2027 | 07/02/2027 | Début prévu le 21/01/2027 |  |
@@ -113,16 +113,16 @@
 | 3.24 | Serge | Edit and delete service | 4 h | À faire | 0 | 07/01/2027 | 07/02/2027 | Début prévu le 07/01/2027 |  |
 | 3.25 | Serge | Attach service to event | 6 h | À faire | 0 | 08/01/2027 | 07/02/2027 | Début prévu le 08/01/2027 |  |
 | ► Pierre-Alexis Thiebot |  |  |  |  |  |  |  |  |  |
-| 4.1 | Pierre-Alexis Thiebot | Init Python api | – | En cours | 50 | 14/09/2026 | 07/02/2027 |  |  |
+| 4.1 | Pierre-Alexis Thiebot | Init Python api | – | Terminé | 100 | 14/09/2026 | 18/12/2026 |  |  |
 | 4.2 | Pierre-Alexis Thiebot | Design de l’architecture | – | Terminé | 100 | 16/09/2026 | 23/10/2026 |  |  |
 | 4.3 | Pierre-Alexis Thiebot | Recherche sur YuNet + SFace pour la face recognition | – | Terminé | 100 | 09/10/2026 | 06/11/2026 |  |  |
-| 4.4 | Pierre-Alexis Thiebot | Consultation des photos où j’apparais | – | À faire | 0 | 26/11/2026 | 07/02/2027 | Non démarrée : début prévu le 26/11/2026 |  |
-| 4.5 | Pierre-Alexis Thiebot | Détection et embeding facial avec YNet et SFace | – | À faire | 0 | 05/10/2026 | 07/02/2027 | Non démarrée : début prévu le 05/10/2026 |  |
-| 4.6 | Pierre-Alexis Thiebot | Appel à POST /api/guest/events/{eventId}/face | – | À faire | 0 | 05/10/2026 | 07/02/2027 | Non démarrée : début prévu le 05/10/2026 |  |
-| 4.7 | Pierre-Alexis Thiebot | Identification des invités à chaque upload de photo | – | À faire | 0 | 05/10/2026 | 07/02/2027 | Non démarrée : début prévu le 05/10/2026 |  |
-| 4.8 | Pierre-Alexis Thiebot | GET /api/guest/events/{eventId}/photos?filter=tagged | – | À faire | 0 | 05/10/2026 | 07/02/2027 | Non démarrée : début prévu le 05/10/2026 |  |
-| 4.9 | Pierre-Alexis Thiebot | Écran d’enregistrement du visage | – | À faire | 0 | 05/10/2026 | 07/02/2027 | Non démarrée : début prévu le 05/10/2026 |  |
-| 4.10 | Pierre-Alexis Thiebot | Bouton « photo où j’apparais » dans la galerie des photos | – | À faire | 0 | 05/10/2026 | 07/02/2027 | Non démarrée : début prévu le 05/10/2026 |  |
+| 4.4 | Pierre-Alexis Thiebot | Consultation des photos où j’apparais | – | En cours | 50 | 26/11/2026 | 07/02/2027 |  |  |
+| 4.5 | Pierre-Alexis Thiebot | Détection et embeding facial avec YNet et SFace | – | Terminé | 100 | 05/10/2026 | 18/12/2026 |  |  |
+| 4.6 | Pierre-Alexis Thiebot | Appel à POST /api/guest/events/{eventId}/face | – | En revue | 90 | 05/10/2026 | 07/02/2027 |  |  |
+| 4.7 | Pierre-Alexis Thiebot | Identification des invités à chaque upload de photo | – | En revue | 90 | 05/10/2026 | 07/02/2027 |  |  |
+| 4.8 | Pierre-Alexis Thiebot | GET /api/guest/events/{eventId}/photos?filter=tagged | – | En revue | 90 | 05/10/2026 | 07/02/2027 |  |  |
+| 4.9 | Pierre-Alexis Thiebot | Écran d’enregistrement du visage | – | En revue | 90 | 05/10/2026 | 07/02/2027 |  |  |
+| 4.10 | Pierre-Alexis Thiebot | Bouton « photo où j’apparais » dans la galerie des photos | – | En revue | 90 | 05/10/2026 | 07/02/2027 |  |  |
 | ► Mehdi Bouydarne |  |  |  |  |  |  |  |  |  |
 | 5.1 | Mehdi Bouydarne | Créer le socle Terraform partagé (état distant, registre ACR) | 4 h | En revue | 90 | 09/10/2026 | 18/12/2026 |  |  |
 | 5.2 | Mehdi Bouydarne | Préparer les variables Terraform et le modèle de secrets locaux | 2 h | En revue | 90 | 09/10/2026 | 18/12/2026 |  |  |
@@ -163,17 +163,3 @@
 | 6.10 | Kesavan | GDPR register | 2 h | À faire | 0 | 28/01/2027 | 07/02/2027 | Début prévu le 28/01/2027 |  |
 
 Date fin : date de clôture pour les tâches terminées, échéance ClickUp sinon (« – » sans échéance). Avancement déduit du statut ClickUp (Terminé / Approuvé 100, En revue 90, En cours 50, À faire 0).
-
-## Tableau de bord – Résumé par membre
-
-| Membre | Nb tâches | Terminées | En cours | À faire | Bloquées | % Avancement |
-| ---| ---| ---| ---| ---| ---| --- |
-| Grégoire Vaillant | 43 | 23 | 7 | 13 | 0 | 63 % |
-| Paul Decauchy | 35 | 10 | 2 | 23 | 0 | 31 % |
-| Serge Gaba | 25 | 0 | 6 | 19 | 0 | 20 % |
-| Pierre-Alexis Thiebot | 10 | 2 | 1 | 7 | 0 | 25 % |
-| Mehdi Bouydarne | 26 | 5 | 8 | 13 | 0 | 47 % |
-| Kesavan Nagendran | 10 | 0 | 3 | 7 | 0 | 19 % |
-| TOTAL | 149 | 40 | 27 | 82 | 0 | 40 % |
-
-En cours inclut les tâches en revue. Bloquées : ClickUp n’a pas de statut « bloqué ».

@@ -28,7 +28,21 @@ Grégoire Vaillant – Paul Decauchy – Serge Gaba – Pierre-Alexis Thiebot �
 
 ## Résumé
 
-Le Sprint 2 (09/10/2026 → 07/02/2027) porte le MVP prévu en février 2027. Ce PLD couvre les 149 tâches du sprint, état au 18/12/2026 : 40 terminées, 16 en revue, 11 en cours et 82 à faire, dont 46 dont le début était prévu avant le 18/12/2026. L’authentification est le chantier le plus avancé : côté back, inscription, vérification par code, connexion, déconnexion, garde de rôle et API de mot de passe sont terminées ; côté web, inscription, vérification, connexion et routage sont terminés, et les écrans de mot de passe, de déconnexion et d’inscription prestataire sont en cours ; côté mobile, quatre écrans d’authentification sont en revue. L’infrastructure V1 en Terraform est en revue (PR #3 à #7), SonarQube est en place avec la CI des dépôts back, web, documentation et IA, et le document de conformité légale (T-LAW) est rédigé. Côté IA, l’architecture et le choix de YuNet + SFace sont terminés et l’API Python est en cours d’initialisation. Les modules Événements et Services, l’espace invités, les photos et la phase V2 de l’infrastructure restent à faire.
+Le Sprint 2 (09/10/2026 → 07/02/2027) porte le MVP prévu en février 2027. Ce PLD couvre les 149 tâches du sprint, état au 18/12/2026 : 47 terminées, 21 en revue, 12 en cours et 69 à faire, dont 35 dont le début était prévu avant le 18/12/2026. L’authentification est le chantier le plus avancé : côté back, inscription, vérification par code, connexion, déconnexion, garde de rôle et API de mot de passe sont terminées ; côté web, inscription, vérification, connexion et routage sont terminés, et les écrans de mot de passe, de déconnexion et d’inscription prestataire sont en cours ; côté mobile, quatre écrans d’authentification sont en revue. L’infrastructure V1 en Terraform est en revue (PR #3 à #7), SonarQube est en place avec la CI des dépôts back, web, documentation et IA, et le document de conformité légale (T-LAW) est rédigé. Côté IA, l’architecture, le choix de YuNet + SFace, l’init de l’API Python et la détection faciale sont terminés, et les endpoints de reconnaissance faciale sont en revue. Côté back, le middleware d’auth, le modèle Service, le middleware invité, la documentation OpenAPI et le seed de démo sont terminés (le modèle Event est en cours) ; les endpoints Événements et Services, l’espace invités, les photos et la phase V2 de l’infrastructure restent à faire.
+
+## Tableau de bord – Résumé par membre
+
+| Membre | Nb tâches | Terminées | En cours | À faire | Bloquées | % Avancement |
+| ---| ---| ---| ---| ---| ---| --- |
+| Grégoire Vaillant | 43 | 23 | 7 | 13 | 0 | 63 % |
+| Paul Decauchy | 35 | 15 | 3 | 17 | 0 | 47 % |
+| Serge Gaba | 25 | 0 | 6 | 19 | 0 | 20 % |
+| Pierre-Alexis Thiebot | 10 | 4 | 6 | 0 | 0 | 90 % |
+| Mehdi Bouydarne | 26 | 5 | 8 | 13 | 0 | 47 % |
+| Kesavan Nagendran | 10 | 0 | 3 | 7 | 0 | 19 % |
+| TOTAL | 149 | 47 | 33 | 69 | 0 | 48 % |
+
+En cours inclut les tâches en revue. Bloquées : ClickUp n’a pas de statut « bloqué ».
 
 ## Tableau des cartes
 
@@ -586,7 +600,7 @@ Le Sprint 2 (09/10/2026 → 07/02/2027) porte le MVP prévu en février 2027. Ce
 | Description : | Projet : Authentification back. Hook Fastify qui valide la session sur les routes privées (401) ; GET /api/users/me. |
 | Definition Of Done : | Livrable terminé (tâche clôturée dans ClickUp) |
 | Charge estimée : | 6 h |
-| État d'avancement : | 0 % (À faire) |
+| État d'avancement : | 100 % (Terminé) |
 | Responsable : | Paul Decauchy |
 
 | 2.12 Api design |  |
@@ -676,7 +690,7 @@ Le Sprint 2 (09/10/2026 → 07/02/2027) porte le MVP prévu en février 2027. Ce
 | Description : | Projet : Événements back. Swagger généré depuis les schémas Fastify, exposé sur /docs. Source : plan qualité, choix technologiques. |
 | Definition Of Done : | Livrable terminé (tâche clôturée dans ClickUp) |
 | Charge estimée : | 6 h |
-| État d'avancement : | 0 % (À faire) |
+| État d'avancement : | 100 % (Terminé) |
 | Responsable : | Paul Decauchy |
 
 | 2.21 Demo seed |  |
@@ -686,7 +700,7 @@ Le Sprint 2 (09/10/2026 → 07/02/2027) porte le MVP prévu en février 2027. Ce
 | Description : | Projet : Événements back. Comptes par rôle + événements de démo, relançable. |
 | Definition Of Done : | Livrable terminé (tâche clôturée dans ClickUp) |
 | Charge estimée : | 6 h |
-| État d'avancement : | 0 % (À faire) |
+| État d'avancement : | 100 % (Terminé) |
 | Responsable : | Paul Decauchy |
 
 | 2.22 Service model |  |
@@ -696,7 +710,7 @@ Le Sprint 2 (09/10/2026 → 07/02/2027) porte le MVP prévu en février 2027. Ce
 | Description : | Projet : Services back. Schéma Service + migrations. |
 | Definition Of Done : | Livrable terminé (tâche clôturée dans ClickUp) |
 | Charge estimée : | 6 h |
-| État d'avancement : | 0 % (À faire) |
+| État d'avancement : | 100 % (Terminé) |
 | Responsable : | Paul Decauchy |
 
 | 2.23 Service CRUD API |  |
@@ -756,7 +770,7 @@ Le Sprint 2 (09/10/2026 → 07/02/2027) porte le MVP prévu en février 2027. Ce
 | Description : | Projet : Espace invités back. Lien signé / code par invité, durée limitée, révocable. Source : cahier des charges, Événements – Répondre à un RSVP (invité). |
 | Definition Of Done : | Livrable terminé (tâche clôturée dans ClickUp) |
 | Charge estimée : | 8 h |
-| État d'avancement : | 0 % (À faire) |
+| État d'avancement : | 50 % (En cours) |
 | Responsable : | Paul Decauchy |
 
 | 2.29 Guest verify API |  |
@@ -776,7 +790,7 @@ Le Sprint 2 (09/10/2026 → 07/02/2027) porte le MVP prévu en février 2027. Ce
 | Description : | Projet : Espace invités back. Accès limité à son seul événement. |
 | Definition Of Done : | Livrable terminé (tâche clôturée dans ClickUp) |
 | Charge estimée : | 4 h |
-| État d'avancement : | 0 % (À faire) |
+| État d'avancement : | 100 % (Terminé) |
 | Responsable : | Paul Decauchy |
 
 | 2.31 Guests list API |  |
@@ -1090,7 +1104,7 @@ Le Sprint 2 (09/10/2026 → 07/02/2027) porte le MVP prévu en février 2027. Ce
 | Description : | Projet : IA photos (reconnaissance faciale). Le dépôt moozo-org/ai est encore vide (commentaire Jira du 07/10/2026) ; l’init repassera en Done une fois le code poussé sur l’organisation via PR. |
 | Definition Of Done : | Livrable terminé (tâche clôturée dans ClickUp) |
 | Charge estimée : | Non estimée |
-| État d'avancement : | 50 % (En cours) |
+| État d'avancement : | 100 % (Terminé) |
 | Responsable : | Pierre-Alexis Thiebot |
 
 | 4.2 Design de l’architecture |  |
@@ -1120,7 +1134,7 @@ Le Sprint 2 (09/10/2026 → 07/02/2027) porte le MVP prévu en février 2027. Ce
 | Description : | Projet : IA photos (reconnaissance faciale). ETQ invité, je peux consulter les photos où j’apparais à l’aide de la reconnaissance faciale. Source : cahier des charges, Photos – Visualisation des photos. |
 | Definition Of Done : | Livrable terminé (tâche clôturée dans ClickUp) |
 | Charge estimée : | Non estimée |
-| État d'avancement : | 0 % (À faire) |
+| État d'avancement : | 50 % (En cours) |
 | Responsable : | Pierre-Alexis Thiebot |
 
 | 4.5 Détection et embeding facial avec YNet et SFace |  |
@@ -1130,7 +1144,7 @@ Le Sprint 2 (09/10/2026 → 07/02/2027) porte le MVP prévu en février 2027. Ce
 | Description : | Projet : IA photos (reconnaissance faciale). Détection des faces avec YuNet ; alignement + embedding avec SFace. |
 | Definition Of Done : | Livrable terminé (tâche clôturée dans ClickUp) |
 | Charge estimée : | Non estimée |
-| État d'avancement : | 0 % (À faire) |
+| État d'avancement : | 100 % (Terminé) |
 | Responsable : | Pierre-Alexis Thiebot |
 
 | 4.6 Appel à POST /api/guest/events/{eventId}/face |  |
@@ -1140,7 +1154,7 @@ Le Sprint 2 (09/10/2026 → 07/02/2027) porte le MVP prévu en février 2027. Ce
 | Description : | Projet : IA photos (reconnaissance faciale). Enregistrement du visage du selfie (un seul visage) ; stockage de l’embedding (le vecteur avec guestId, pas la photo du selfie) ; identification sur les photos déjà publiées (en asynchrone). |
 | Definition Of Done : | Livrable terminé (tâche clôturée dans ClickUp) |
 | Charge estimée : | Non estimée |
-| État d'avancement : | 0 % (À faire) |
+| État d'avancement : | 90 % (En revue) |
 | Responsable : | Pierre-Alexis Thiebot |
 
 | 4.7 Identification des invités à chaque upload de photo |  |
@@ -1150,7 +1164,7 @@ Le Sprint 2 (09/10/2026 → 07/02/2027) porte le MVP prévu en février 2027. Ce
 | Description : | Projet : IA photos (reconnaissance faciale). Après le POST /api/guest/events/{eventId}/photos ; comparaison avec les vecteurs d’invités déjà existants ; enregistrement des guestId présents sur la photo ; en asynchrone. |
 | Definition Of Done : | Livrable terminé (tâche clôturée dans ClickUp) |
 | Charge estimée : | Non estimée |
-| État d'avancement : | 0 % (À faire) |
+| État d'avancement : | 90 % (En revue) |
 | Responsable : | Pierre-Alexis Thiebot |
 
 | 4.8 GET /api/guest/events/{eventId}/photos?filter=tagged |  |
@@ -1160,7 +1174,7 @@ Le Sprint 2 (09/10/2026 → 07/02/2027) porte le MVP prévu en février 2027. Ce
 | Description : | Projet : IA photos (reconnaissance faciale). Retourne uniquement les photos du guest connecté et identifié. Source : cahier des charges, Photos – Visualisation des photos. |
 | Definition Of Done : | Livrable terminé (tâche clôturée dans ClickUp) |
 | Charge estimée : | Non estimée |
-| État d'avancement : | 0 % (À faire) |
+| État d'avancement : | 90 % (En revue) |
 | Responsable : | Pierre-Alexis Thiebot |
 
 | 4.9 Écran d’enregistrement du visage |  |
@@ -1170,7 +1184,7 @@ Le Sprint 2 (09/10/2026 → 07/02/2027) porte le MVP prévu en février 2027. Ce
 | Description : | Projet : IA photos (reconnaissance faciale). Capture du selfie (regarder RGPD pour le consentement). |
 | Definition Of Done : | Livrable terminé (tâche clôturée dans ClickUp) |
 | Charge estimée : | Non estimée |
-| État d'avancement : | 0 % (À faire) |
+| État d'avancement : | 90 % (En revue) |
 | Responsable : | Pierre-Alexis Thiebot |
 
 | 4.10 Bouton « photo où j’apparais » dans la galerie des photos |  |
@@ -1180,7 +1194,7 @@ Le Sprint 2 (09/10/2026 → 07/02/2027) porte le MVP prévu en février 2027. Ce
 | Description : | Projet : IA photos (reconnaissance faciale). Fait apparaître l’écran de capture de selfie si le guest n’est pas encore identifié ; fait apparaître les photos dans la galerie avec pagination comme la galerie normale. Source : cahier des charges, Photos – Visualisation des photos. |
 | Definition Of Done : | Livrable terminé (tâche clôturée dans ClickUp) |
 | Charge estimée : | Non estimée |
-| État d'avancement : | 0 % (À faire) |
+| État d'avancement : | 90 % (En revue) |
 | Responsable : | Pierre-Alexis Thiebot |
 
 ### Mehdi Bouydarne
@@ -1553,14 +1567,14 @@ Pas de phase alpha ou beta à ce stade : le MVP est prévu en février 2027 (com
 
 ## Rapport d'avancement
 
-**Avancement global pour ce rendez-vous : 40 tâches sur 149 terminées (27 %)** — 16 en revue, 11 en cours, 82 à faire (dont 46 non démarrées alors que leur début était prévu avant le 18/12/2026). Fin du sprint : 07/02/2027.
+**Avancement global pour ce rendez-vous : 47 tâches sur 149 terminées (32 %)** — 21 en revue, 12 en cours, 69 à faire (dont 35 non démarrées alors que leur début était prévu avant le 18/12/2026). Fin du sprint : 07/02/2027.
 
 | Membre | Travail (tâches détaillées finies, en revue ou en cours) |
 | ---| --- |
 | Grégoire Vaillant | 1.1 – Comprendre SonarQube et choisir l’hébergement (Terminé)<br>1.2 – Créer l’instance SonarQube et les projets (Terminé)<br>1.4 – Intégration CI backend Go (Terminé)<br>1.5 – Intégration CI frontend web (Terminé)<br>1.6 – Intégration CI mobile Flutter (En revue)<br>1.9 – Intégration CI moozo documentation (Terminé)<br>1.10 – Intégration CI IA Python (Terminé)<br>1.11 – Intégration CI INFRA (En revue)<br>1.12 – Fix first SonarQube analysis (frontend-web) (Terminé)<br>1.13 – Fix sonar feedback and start coverage front (Terminé)<br>1.14 – Register screen (web) (Terminé)<br>1.15 – Verify code screen (web) (Terminé)<br>1.16 – Login screen (web) (Terminé)<br>1.17 – Routing (Terminé)<br>1.18 – Logout (web) (En cours)<br>1.19 – Forgot password screen (web) (En cours)<br>1.20 – Reset password screen (web) (En cours)<br>1.21 – Change password screen (web) (En cours)<br>1.22 – Register provider screen (En cours)<br>1.25 – Multilangue i18n (Terminé)<br>1.26 – Clean routing (Terminé)<br>1.27 – Clean start (Terminé)<br>1.28 – Multiple fixes after merge (Terminé)<br>1.37 – Faire les meeting minutes 09 10 (Terminé)<br>1.38 – Préparer le ClickUp pour la suite (Terminé)<br>1.39 – Expliquer les technical decisions Jira vers ClickUp (Terminé)<br>1.40 – Organiser le meeting du 23/10/2026 (Terminé)<br>1.41 – Meeting minutes du 23/10/2026 (Terminé)<br>1.42 – Add technical decision api type (Terminé)<br>1.43 – Change meeting minutes format (Terminé) |
-| Paul | 2.1 – Register API (Terminé)<br>2.2 – Email verification code (Terminé)<br>2.3 – Login API (Terminé)<br>2.4 – Logout API (Terminé)<br>2.5 – Role guard (Terminé)<br>2.6 – Forgot password API (Terminé)<br>2.7 – Reset password API (Terminé)<br>2.8 – Change password API (Terminé)<br>2.9 – Database seeding (Terminé)<br>2.10 – Auth integration tests (En cours)<br>2.12 – Api design (Approuvé)<br>2.13 – Event model (En cours) |
+| Paul | 2.1 – Register API (Terminé)<br>2.2 – Email verification code (Terminé)<br>2.3 – Login API (Terminé)<br>2.4 – Logout API (Terminé)<br>2.5 – Role guard (Terminé)<br>2.6 – Forgot password API (Terminé)<br>2.7 – Reset password API (Terminé)<br>2.8 – Change password API (Terminé)<br>2.9 – Database seeding (Terminé)<br>2.10 – Auth integration tests (En cours)<br>2.11 – Auth middleware (Terminé)<br>2.12 – Api design (Approuvé)<br>2.13 – Event model (En cours)<br>2.20 – OpenAPI docs (Terminé)<br>2.21 – Demo seed (Terminé)<br>2.22 – Service model (Terminé)<br>2.28 – Guest access token (En cours)<br>2.30 – Guest middleware (Terminé) |
 | Serge | 3.1 – Register screen (mobile) (En revue)<br>3.2 – Verify code screen (mobile) (En revue)<br>3.3 – Login screen (mobile) (En revue)<br>3.4 – Forgot password screen (mobile) (En revue)<br>3.5 – Logout (mobile) (En cours)<br>3.12 – Atomic components (En revue) |
-| Pierre-Alexis Thiebot | 4.1 – Init Python api (En cours)<br>4.2 – Design de l’architecture (Terminé)<br>4.3 – Recherche sur YuNet + SFace pour la face recognition (Terminé) |
+| Pierre-Alexis Thiebot | 4.1 – Init Python api (Terminé)<br>4.2 – Design de l’architecture (Terminé)<br>4.3 – Recherche sur YuNet + SFace pour la face recognition (Terminé)<br>4.4 – Consultation des photos où j’apparais (En cours)<br>4.5 – Détection et embeding facial avec YNet et SFace (Terminé)<br>4.6 – Appel à POST /api/guest/events/{eventId}/face (En revue)<br>4.7 – Identification des invités à chaque upload de photo (En revue)<br>4.8 – GET /api/guest/events/{eventId}/photos?filter=tagged (En revue)<br>4.9 – Écran d’enregistrement du visage (En revue)<br>4.10 – Bouton « photo où j’apparais » dans la galerie des photos (En revue) |
 | Mehdi Bouydarne | 5.1 – Créer le socle Terraform partagé (état distant, registre ACR) (En revue)<br>5.2 – Préparer les variables Terraform et le modèle de secrets locaux (En revue)<br>5.3 – Gérer les secrets avec Key Vault et des identités managées (En revue)<br>5.4 – Déployer Atlas, le stockage photos, le Key Vault, Log Analytics et le budget en Terraform (En revue)<br>5.5 – Construire l’image de l’API et la déployer sur Container Apps (En revue)<br>5.6 – Publier le front sur un site statique Storage (En revue)<br>5.7 – Rédiger le README du dépôt infra (En revue)<br>5.8 – Vérifier la destruction et la reconstruction du dev (En revue)<br>5.9 – Aligner la documentation sur l’infrastructure V1 (Terminé)<br>5.10 – Ajouter les schémas d’infrastructure V1, V2 et VFinale (Terminé)<br>5.11 – Mettre à jour la décision technique 04 (Brevo) (Terminé)<br>5.12 – Rédiger le document de conformité légale (T-LAW) (Terminé)<br>5.13 – Meeting minutes du 04/12/2026 (Terminé) |
 | Kesavan | 6.1 – Auth security review (En cours)<br>6.2 – Rate limiting check (En cours)<br>6.3 – IAM update (En revue) |
 
@@ -1569,14 +1583,13 @@ Pas de phase alpha ou beta à ce stade : le MVP est prévu en février 2027 (com
 | Membre | Tâches |
 | ---| --- |
 | Grégoire Vaillant | 1.3 – Quality gate et règles d’analyse<br>1.7 – Quality gate obligatoire avant merge<br>1.8 – Documentation SonarQube et prise en main équipe<br>1.23 – Auth API client (web) (non démarrée : début prévu le 19/10/2026)<br>1.24 – Auth e2e tests (web) (non démarrée : début prévu le 04/11/2026)<br>1.29 – Guest access page (début prévu le 12/01/2027)<br>1.30 – Guest layout (début prévu le 14/01/2027)<br>1.31 – Guest home (début prévu le 16/01/2027)<br>1.32 – Guests list page (début prévu le 19/01/2027)<br>1.33 – Seating plan view (début prévu le 21/01/2027)<br>1.34 – Photo gallery (début prévu le 26/01/2027)<br>1.35 – Photo upload (début prévu le 28/01/2027)<br>1.36 – My photos page (début prévu le 29/01/2027) |
-| Paul | 2.11 – Auth middleware (non démarrée : début prévu le 22/10/2026)<br>2.14 – Create event API (non démarrée : début prévu le 11/11/2026)<br>2.15 – List events API (non démarrée : début prévu le 12/11/2026)<br>2.16 – Get event API (non démarrée : début prévu le 13/11/2026)<br>2.17 – Update event API (non démarrée : début prévu le 16/11/2026)<br>2.18 – Delete event API (non démarrée : début prévu le 17/11/2026)<br>2.19 – Link service to event (non démarrée : début prévu le 18/11/2026)<br>2.20 – OpenAPI docs (non démarrée : début prévu le 23/11/2026)<br>2.21 – Demo seed (non démarrée : début prévu le 25/11/2026)<br>2.22 – Service model (non démarrée : début prévu le 07/12/2026)<br>2.23 – Service CRUD API (non démarrée : début prévu le 08/12/2026)<br>2.24 – Service soft delete (non démarrée : début prévu le 11/12/2026)<br>2.25 – Service validation status (non démarrée : début prévu le 14/12/2026)<br>2.26 – Pause service (non démarrée : début prévu le 16/12/2026)<br>2.27 – Services seed and docs (non démarrée : début prévu le 17/12/2026)<br>2.28 – Guest access token (début prévu le 12/01/2027)<br>2.29 – Guest verify API (début prévu le 14/01/2027)<br>2.30 – Guest middleware (début prévu le 15/01/2027)<br>2.31 – Guests list API (début prévu le 16/01/2027)<br>2.32 – Seating plan API (début prévu le 19/01/2027)<br>2.33 – Photo upload API (début prévu le 21/01/2027)<br>2.34 – Photo storage (début prévu le 22/01/2027)<br>2.35 – Gallery API (début prévu le 23/01/2027) |
+| Paul | 2.14 – Create event API (non démarrée : début prévu le 11/11/2026)<br>2.15 – List events API (non démarrée : début prévu le 12/11/2026)<br>2.16 – Get event API (non démarrée : début prévu le 13/11/2026)<br>2.17 – Update event API (non démarrée : début prévu le 16/11/2026)<br>2.18 – Delete event API (non démarrée : début prévu le 17/11/2026)<br>2.19 – Link service to event (non démarrée : début prévu le 18/11/2026)<br>2.23 – Service CRUD API (non démarrée : début prévu le 08/12/2026)<br>2.24 – Service soft delete (non démarrée : début prévu le 11/12/2026)<br>2.25 – Service validation status (non démarrée : début prévu le 14/12/2026)<br>2.26 – Pause service (non démarrée : début prévu le 16/12/2026)<br>2.27 – Services seed and docs (non démarrée : début prévu le 17/12/2026)<br>2.29 – Guest verify API (début prévu le 14/01/2027)<br>2.31 – Guests list API (début prévu le 16/01/2027)<br>2.32 – Seating plan API (début prévu le 19/01/2027)<br>2.33 – Photo upload API (début prévu le 21/01/2027)<br>2.34 – Photo storage (début prévu le 22/01/2027)<br>2.35 – Gallery API (début prévu le 23/01/2027) |
 | Serge | 3.6 – Auth API client (mobile) (non démarrée : début prévu le 19/10/2026)<br>3.7 – Reset password screen (mobile) (non démarrée : début prévu le 28/10/2026)<br>3.8 – Change password screen (mobile) (non démarrée : début prévu le 29/10/2026)<br>3.9 – Navigation guards (non démarrée : début prévu le 02/11/2026)<br>3.10 – Role redirect (non démarrée : début prévu le 03/11/2026)<br>3.11 – Auth widget tests (non démarrée : début prévu le 04/11/2026)<br>3.13 – Events API client (non démarrée : début prévu le 19/11/2026)<br>3.14 – Events list screen (non démarrée : début prévu le 20/11/2026)<br>3.15 – Event detail screen (non démarrée : début prévu le 24/11/2026)<br>3.16 – Create event form (non démarrée : début prévu le 26/11/2026)<br>3.17 – Edit event form (non démarrée : début prévu le 30/11/2026)<br>3.18 – Delete event (non démarrée : début prévu le 02/12/2026)<br>3.19 – Event services section (non démarrée : début prévu le 03/12/2026)<br>3.20 – Services API client (non démarrée : début prévu le 14/12/2026)<br>3.21 – Services list screen (non démarrée : début prévu le 15/12/2026)<br>3.22 – Service detail screen (non démarrée : début prévu le 17/12/2026)<br>3.23 – Create service form (début prévu le 05/01/2027)<br>3.24 – Edit and delete service (début prévu le 07/01/2027)<br>3.25 – Attach service to event (début prévu le 08/01/2027) |
-| Pierre-Alexis Thiebot | 4.4 – Consultation des photos où j’apparais (non démarrée : début prévu le 26/11/2026)<br>4.5 – Détection et embeding facial avec YNet et SFace (non démarrée : début prévu le 05/10/2026)<br>4.6 – Appel à POST /api/guest/events/{eventId}/face (non démarrée : début prévu le 05/10/2026)<br>4.7 – Identification des invités à chaque upload de photo (non démarrée : début prévu le 05/10/2026)<br>4.8 – GET /api/guest/events/{eventId}/photos?filter=tagged (non démarrée : début prévu le 05/10/2026)<br>4.9 – Écran d’enregistrement du visage (non démarrée : début prévu le 05/10/2026)<br>4.10 – Bouton « photo où j’apparais » dans la galerie des photos (non démarrée : début prévu le 05/10/2026) |
 | Mehdi Bouydarne | 5.14 – Mettre en place la base de prod avec sauvegardes et tester une restauration (non démarrée : début prévu le 04/11/2026)<br>5.15 – Construire et pousser les images en CI (GitHub Actions, OIDC) (non démarrée : début prévu le 09/11/2026)<br>5.16 – Protéger les branches (non démarrée : début prévu le 12/11/2026)<br>5.17 – Déployer automatiquement le dev depuis develop (non démarrée : début prévu le 16/11/2026)<br>5.18 – Déployer le microservice IA en interne<br>5.19 – Structurer les logs (début prévu le 19/01/2027)<br>5.20 – Créer l’environnement de prod avec approbation manuelle (début prévu le 05/01/2027)<br>5.21 – Écrire la procédure de retour arrière (début prévu le 14/01/2027)<br>5.22 – Mettre en place les healthchecks (début prévu le 22/01/2027)<br>5.23 – Créer le tableau de bord de supervision (début prévu le 26/01/2027)<br>5.24 – Mettre en place les alertes de base (début prévu le 29/01/2027)<br>5.25 – Geler la version de démo (début prévu le 02/02/2027)<br>5.26 – Répéter la démo (début prévu le 04/02/2027) |
 | Kesavan | 6.4 – Cookie and CSRF check (non démarrée : début prévu le 09/11/2026)<br>6.5 – Secrets rotation review (non démarrée : début prévu le 10/12/2026)<br>6.6 – Dependency scanning CI (début prévu le 05/01/2027)<br>6.7 – OWASP API audit (début prévu le 11/01/2027)<br>6.8 – Upload security audit (début prévu le 18/01/2027)<br>6.9 – GDPR biometric review (début prévu le 20/01/2027)<br>6.10 – GDPR register (début prévu le 28/01/2027) |
 
-**Points bloquants :** ClickUp ne porte pas de statut « bloqué » : aucun point bloquant n’y est remonté. À traiter en réunion : les 46 tâches non démarrées dont le début était prévu avant le 18/12/2026 (statut peut-être non mis à jour, ou retard réel) et les 16 tâches en revue, dont les cinq PR d’infrastructure (#3 à #7).
+**Points bloquants :** ClickUp ne porte pas de statut « bloqué » : aucun point bloquant n’y est remonté. À traiter en réunion : les 35 tâches non démarrées dont le début était prévu avant le 18/12/2026 (statut peut-être non mis à jour, ou retard réel) et les 21 tâches en revue, dont les cinq PR d’infrastructure (#3 à #7).
 
-**Commentaire général :** l’authentification (back, web, mobile) est le chantier le plus avancé ; les livrables Infrastructure V1 sont en revue ; le MVP de février 2027 suppose de démarrer rapidement les modules Événements et Services.
+**Commentaire général :** l’authentification (back, web, mobile) est le chantier le plus avancé ; les livrables Infrastructure V1 sont en revue ; le MVP de février 2027 suppose de démarrer rapidement les endpoints et écrans Événements et Services.
 
 **Convention d’avancement :** ClickUp ne fournit pas de pourcentage. Avancement par tâche déduit du statut : Terminé / Approuvé = 100 %, En revue = 90 %, En cours = 50 %, À faire = 0 %.
