@@ -45,6 +45,7 @@ Les fichiers Markdown correspondent à la v2.0. Évolutions depuis la v1.1 :
 - Les parties techniques suivent le contrat OpenAPI du backend : routes, corps de requête, champs et valeurs de statut (en anglais, en minuscules).
 - L’email est le seul canal de communication. Il n’y a plus de SMS ni de numéro de téléphone, et la fonctionnalité « Choisir le mode d’envoi » est supprimée.
 - Brevo remplace Azure Communication Services pour l’envoi des emails (tableau des ressources du pilotage compris).
+- Le tableau des ressources des phases 0 et 1 suit l’infrastructure V1 : site statique Storage, Azure Container Registry, sans passerelle ni endpoints privés.
 - Organisateurs et prestataires ont deux parcours d’inscription distincts côté front, mais une seule route côté backend, `POST /auth/register`, avec le champ `role` (`organizer` ou `provider`). Les justificatifs du prestataire sont envoyés ensuite par `POST /providers/me/documents`.
 - Les conversations sont regroupées sous `/conversations` (étiquette d’événement facultative), les invités peuvent être ajoutés en lot, et les réponses RSVP passent par les identifiants des invités.
 

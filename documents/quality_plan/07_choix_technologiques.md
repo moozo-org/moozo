@@ -124,9 +124,13 @@ Ce choix est aussi motivé par la montée en compétence. Moozo est un projet de
 
 Enfin, Azure reste un choix cohérent pour une application destinée à des utilisateurs français, car il permet d’héberger les ressources dans des régions proches, notamment en France ou en Europe. Cela permet de limiter la latence et de mieux maîtriser la localisation des données, un sujet de plus en plus pris en compte dans les projets numériques.
 
+> **Changement de plan (V1)** : région Belgium Central au lieu de France Central, refusée par l'abonnement. Voir la [décision technique 07](../deliverables_register/technical_decisions/decision_07_azure-region.md).
+
 #### Azure Static Web Apps
 
 Azure Static Web Apps est utilisé pour héberger le frontend web de Moozo. Cette interface permet aux utilisateurs d’accéder aux fonctionnalités de la plateforme depuis un navigateur, selon leur rôle : invité, organisateur, prestataire ou administrateur. Le service est adapté à une application React TS, avec un déploiement simple depuis GitHub, la gestion du HTTPS et la possibilité d’associer un nom de domaine personnalisé.
+
+> **Changement de plan (V1)** : front servi par le site statique d'un compte de stockage, Static Web Apps n'existant pas dans les régions autorisées. Voir la [décision technique 08](../deliverables_register/technical_decisions/decision_08_front-hosting.md).
 
 #### Azure Container Apps
 
@@ -155,6 +159,8 @@ Dans le cadre du projet Moozo, même si l’application est déployée sur Azure
 Azure Container Registry devient surtout pertinent si Moozo évolue vers une application réellement exploitée ou commercialisée. Dans ce cas, il serait plus logique de stocker les images Docker directement dans l’écosystème Azure, afin de mieux les intégrer avec Azure Container Apps, la gestion des accès, la supervision et les règles de sécurité de l’environnement cloud.
 
 Le choix retenu est donc progressif : GitHub Container Registry pour le développement, le MVP et le déploiement du projet, puis Azure Container Registry en évolution possible si l’application devient un produit réellement exploité.
+
+> **Changement de plan (V1)** : Azure Container Registry dès la V1, pour tirer les images sans secret. Voir la [décision technique 09](../deliverables_register/technical_decisions/decision_09_container-registry.md).
 
 #### Azure CDN / Front Door
 
@@ -190,11 +196,30 @@ Le domaine pourra ensuite pointer vers les services hébergés sur Azure, notamm
 
 L’infrastructure de Moozo repose entièrement sur Azure. Les services applicatifs — l’API Go et le microservice de reconnaissance faciale — sont conteneurisés et exécutés sur Azure Container Apps. Le point d’entrée public est l’Application Gateway, équipée d’un pare-feu applicatif (WAF), qui assure la terminaison TLS et le routage vers l’API. Les composants applicatifs, la base de données, le stockage et les secrets sont déployés dans un réseau virtuel privé (VNet) et accessibles uniquement par liaisons privées (Private Link). L’infrastructure est décrite et déployée en Infrastructure as Code avec Terraform.
 
+> **Changement de plan (V1)** : cette section décrit la VFinale, hors périmètre du projet. Ce qui est prévu par version est résumé ci-dessous. Voir la [décision technique 10](../deliverables_register/technical_decisions/decision_10_v1-scope.md).
+
+| Brique | V1 (27/11/2026) | V2 (07/02/2027) | V2.5 (fin du Sprint 3) | VFinale (hors projet) |
+|---|---|---|---|---|
+| Région | Belgium Central (Atlas : Pays-Bas) | Identique | Identique | Identique |
+| Infrastructure as Code | Terraform | Dev et prod, même code | Identique | Identique |
+| Environnements | Dev uniquement | Dev + prod | Identique | Identique |
+| Front web | Site statique Storage | Domaine personnalisé | Identique | Front Door ou Static Web Apps, avec HSTS |
+| API Go | Container Apps | Identique | En-tête HSTS | Derrière l'Application Gateway |
+| Microservice IA | Pas encore déployé | Container Apps, ingress interne | Identique | Dans le VNet |
+| Base de données | Atlas M0, sans sauvegarde | Atlas Flex, sauvegardes | Identique | Atlas M10, accès privé |
+| Secrets | Key Vault + identités managées | Identique | Rotation, clé gérée par le client | Identique |
+| Registre d'images | Azure Container Registry Basic | Identique | Analyse des images dans la CI | Identique |
+| CI/CD | Scripts depuis un poste | GitHub Actions + OIDC | Déploiement progressif | Identique |
+| Observabilité | Log Analytics, budget | Alertes de base | Application Insights, règles de détection, Defender | Identique |
+| Accès | Rôles Azure | Identique | MFA pour tous, revue des rôles | Identique |
+| Passerelle, WAF, VNet | Non | Non | Non | Oui |
+| Biométrie | Non | Démo seulement | AIPD, consentement, purge | Identique |
+
 Caractéristiques principales :
 
 - **Exposition** : un seul point d’entrée public (Application Gateway + WAF). Aucun autre service n’expose d’adresse publique.
 - **Communication interne** : authentification entre services par identité managée (Managed Identity) et contrôle d’accès RBAC. Les secrets sont centralisés dans Azure Key Vault.
-- **Microservice IA** : déployé en interne au VNet et appelé uniquement par l’API. Les photos sont chiffrées au repos et hébergées en région France.
+- **Microservice IA** : déployé en interne au VNet et appelé uniquement par l’API. Les photos sont chiffrées au repos et hébergées dans l’Union européenne (Belgium Central).
 - **Paiements** : délégués à Stripe.
 
 ### Vue d’ensemble
@@ -205,7 +230,7 @@ Diagramme source : [technical_architecture.md](../diagrams/technical_architectur
 
 ### Segmentation réseau (VNet)
 
-Région : France Central. VNet 10.20.0.0/16 segmenté par sous-réseaux, chacun doté de son groupe de sécurité réseau (NSG).
+Région : Belgium Central (voir la [décision technique 07](../deliverables_register/technical_decisions/decision_07_azure-region.md)). VNet 10.20.0.0/16 segmenté par sous-réseaux, chacun doté de son groupe de sécurité réseau (NSG).
 
 | **Sous-réseau** | **CIDR** | **Rôle** | **Contenu** |
 |----|----|----|----|
@@ -230,6 +255,8 @@ Des zones DNS privées associées au VNet font résoudre les noms managés vers 
 
 L’API et le microservice IA sont instrumentés via Application Insights (logs, métriques et traces), centralisés dans un espace de travail Log Analytics. Les alertes Azure Monitor sont routées vers Slack et réparties par catégorie : sécurité, ressources et disponibilité. Les sauvegardes reposent sur les snapshots planifiés de MongoDB Atlas et le soft-delete avec versioning du Blob Storage.
 
+> **Changement de plan (V1)** : Atlas M0 n’a pas de sauvegarde ; sauvegardes et alertes arrivent en V2. Voir la [décision technique 10](../deliverables_register/technical_decisions/decision_10_v1-scope.md).
+
 ### Sécurité & moindre privilège (points de contrôle)
 
 | **Flux** | **Contrôle** |
@@ -237,7 +264,7 @@ L’API et le microservice IA sont instrumentés via Application Insights (logs,
 | Internet → API | Application Gateway + WAF (OWASP), TLS, seule entrée publique. |
 | API → Key Vault / Blob / MongoDB | Private Link + Managed Identity : pas de secret en clair, pas de trafic Internet. |
 | API → microservice IA | Interne au VNet uniquement, jamais exposé ; appel restreint à l’API. |
-| Photos / données biométriques | Chiffrement au repos (Blob), région France, durée de conservation limitée. |
+| Photos / données biométriques | Chiffrement au repos (Blob), hébergement dans l’Union européenne (Belgium Central), durée de conservation limitée. |
 | Paiements | Délégués à Stripe. |
 | Secrets | Azure Key Vault, injectés au runtime via Managed Identity ; rien en clair dans git. |
 | Firewall réseau | NSG deny par défaut par sous-réseau ; seuls les flux nécessaires sont autorisés. |
@@ -254,6 +281,8 @@ flowchart LR
   ST --> V{Validation manuelle}
   V --> P[Production]
 ```
+
+> **Changement de plan (V1)** : un seul environnement `dev`, déployé par scripts ; la chaîne ci-dessous arrive en V2, sans staging. Voir la [décision technique 10](../deliverables_register/technical_decisions/decision_10_v1-scope.md).
 
 Une pull request sur develop ou main déclenche GitHub Actions : tests (Go, Python, React) et scans de sécurité (Gitleaks, Trivy, Checkov). Si tout passe, les images Docker sont construites et poussées dans le registre, puis Terraform provisionne l’infrastructure Azure et le déploiement va sur staging, avec validation manuelle avant la production. Aucun merge n’est autorisé si la CI échoue.
 
