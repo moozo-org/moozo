@@ -14,15 +14,15 @@ Source de référence du plan qualité. Les fichiers Markdown de ce dossier sont
 | [06_onboarding.md](06_onboarding.md) | Documentation d’onboarding (README, CONTRIBUTING) |
 | [07_choix_technologiques.md](07_choix_technologiques.md) | Choix technologiques, infrastructure et architecture |
 | [08_iam.md](08_iam.md) | Gestion des identités et des accès : groupes, accès GitHub, Azure, bases de données et outils |
-| [10_conformite_infra.md](10_conformite_infra.md) | Conformité légale de l’infrastructure : textes applicables, risques, biométrie, sauvegardes (section Infra du T-LAW) |
-| [11_stockage_hot_warm_cold.md](11_stockage_hot_warm_cold.md) | Stockage hot, warm et cold conforme au RGPD (guide) |
+| [09_conformite_legale.md](09_conformite_legale.md) | Conformité légale (T-LAW) : données traitées, textes applicables, propriété intellectuelle, RGPD sur la reconnaissance faciale, conservation, transferts, risques, recommandation |
+| [10_stockage_hot_warm_cold.md](10_stockage_hot_warm_cold.md) | Stockage hot, warm et cold conforme au RGPD (guide) |
 
 ## Structure
 
 ```
 quality_plan/
   README.md
-  01_organisation.md ... 11_stockage_hot_warm_cold.md
+  01_organisation.md ... 10_stockage_hot_warm_cold.md
   pdf/               versions figées
     quality_plan_v1.0.pdf, quality_plan_v1.1.pdf, quality_plan_v2.0.pdf, quality_plan_v2.1.pdf
 ```
