@@ -1,6 +1,4 @@
-# Infrastructure V2 — production (février 2027), puis V2.5
-
-Cible de la livraison du 7 février 2027 (fin du Sprint 2), d'après le plan de déploiement Azure (jalon « V1 » de ce plan). La V2.5 (fin du Sprint 3) garde la même architecture et y ajoute le durcissement gratuit : c'est la dernière version du projet. Elle part de la [V1](infra_v1.md) déployée et ajoute la chaîne de déploiement automatique, un environnement de production, l'e-mail, le paiement, la supervision et des sauvegardes testées.
+# Infrastructure V2
 
 ```mermaid
 flowchart TD
@@ -73,39 +71,3 @@ flowchart TD
     class state,acr,id,kv,blob,atlas private
     class law,ai,alert obsc
 ```
-
-## Composants
-
-| Composant | Rôle |
-|---|---|
-| GitHub Actions + OIDC | Un commit sur `develop` part en ligne sans intervention ; une PR sur `infra` affiche le `terraform plan`, appliqué au merge ; aucun secret Azure stocké dans GitHub |
-| Environnements `dev` et `prod` | Même code Terraform, variables différentes ; la production demande une approbation manuelle |
-| Atlas Flex (prod) | Base de production séparée, avec sauvegarde automatique ; le dev reste en M0 |
-| Microservice IA | Déployé dans Container Apps avec un ingress interne, appelé seulement par l'API en HTTPS ; la reconnaissance faciale reste désactivée pour les vrais utilisateurs |
-| Front | Toujours servi par le site statique Storage ; l'en-tête HSTS demande de passer par Front Door ou Static Web Apps |
-| Brevo | E-mails transactionnels (codes, invitations RSVP) ; clé API dans le Key Vault |
-| Stripe | Paiement des prestations ; webhook avec vérification de signature |
-| Application Insights + alertes | Erreurs 5xx, temps de réponse dégradé, notification par e-mail |
-| Sauvegardes | Atlas, versioning des photos, suppression réversible des secrets ; restauration testée et procédure écrite |
-| Azure Policy | Blobs publics refusés, tags obligatoires, régions autorisées |
-| Domaine | `www` pour le front, `api` pour l'API |
-
-## Ce qui change par rapport à la V1
-
-- Les déploiements passent par GitHub Actions au lieu des scripts lancés depuis un poste.
-- Un environnement de production apparaît à côté du `dev`, avec sa propre base et son propre domaine.
-- Le microservice IA est déployé, en interne seulement.
-- Brevo, Stripe et Application Insights sont ajoutés ; les nouveaux secrets vont dans le Key Vault.
-- Les sauvegardes sont mises en place et une restauration est testée.
-- La reconnaissance faciale n'est montrée qu'en démonstration, sur nos propres visages avec consentement.
-
-## V2.5 (fin du Sprint 3, dernière version du projet)
-
-Même schéma, sans brique payante en plus :
-
-- Biométrie conforme : AIPD, consentement explicite, purge automatique des selfies et des vecteurs, vecteurs dans un Blob chiffré par une clé gérée par le client (Key Vault).
-- Suppression des données appliquée (règles de conservation) et procédure d'effacement testée.
-- Alertes complètes avec Application Insights (5xx, temps de réponse) et règles de détection KQL validées avec le pentest de Kesavan.
-- En-tête HSTS sur l'API (ajouté par le backend).
-- Defender for Cloud (niveau gratuit), MFA pour tous, revue des rôles, rotation d'un secret.
-- Déploiement progressif avec retour arrière.

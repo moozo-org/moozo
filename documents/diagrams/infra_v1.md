@@ -1,6 +1,4 @@
-# Infrastructure V1 — ce qui est déployé
-
-État de l'environnement de développement en décembre 2026 : tout est décrit en Terraform dans le dépôt `infra` (racines `shared/` et `dev/`) et déployé dans la région **Belgium Central**. Correspond à l'état « V0 complète » du plan de déploiement, sans la CI/CD.
+# Infrastructure V1
 
 ```mermaid
 flowchart TD
@@ -53,24 +51,3 @@ flowchart TD
     class state,acr,id,kv,blob,atlas private
     class law obs
 ```
-
-## Composants
-
-| Composant | Rôle |
-|---|---|
-| Container Apps (`ca-moozo-api-dev`) | Héberge l'API Go, exposée en HTTPS public, CORS limité au front |
-| Site statique Storage (`stmoozoweb89vb`) | Sert le front React ; Static Web Apps n'existe dans aucune région autorisée par la politique de l'abonnement |
-| Container Registry (`crmoozoshared89vb`) | Stocke les images de l'API ; compte administrateur désactivé |
-| Identité managée (`id-moozo-api-dev`) | Permet à l'API de lire le Key Vault, de tirer les images et d'écrire les photos, sans mot de passe |
-| Key Vault (`kv-moozo-dev-89vb`) | Garde la chaîne de connexion MongoDB |
-| Stockage photos (`stmoozodata89vb`) | Conteneurs privés `photos` et `floorplans`, HTTPS et TLS 1.2 obligatoires, passage en tier Cool à 30 jours, suppression réversible 7 jours |
-| MongoDB Atlas M0 | Base de données gratuite en Europe West (Pays-Bas), sans sauvegarde, ouverte à toutes les adresses IP (connexion toujours en TLS) |
-| Log Analytics (`law-moozo-dev`) | Logs de l'environnement Container Apps, conservés 30 jours, plafond de 0,15 Go par jour |
-| Budget | 10 USD par mois sur l'abonnement, alertes par e-mail |
-| État Terraform (`stmoozoshared89vb`) | État partagé, authentification Entra ID, versioning |
-
-## Ce qui change par rapport à la version précédente
-
-Première version déployée de façon reproductible : l'infrastructure montée à la main en octobre (V0 rapide) est remplacée par du Terraform. L'environnement `dev` a été détruit puis reconstruit entièrement pour le prouver. Les déploiements de l'API et du front se font encore depuis un poste, avec `scripts/deploy-api.sh` et `scripts/deploy-web.sh`.
-
-Pas encore en place dans cette version : le microservice IA, la clé Brevo (prévue dans le Terraform comme variable facultative, mais pas renseignée : le Key Vault ne contient que la chaîne MongoDB), le paiement Stripe, les alertes et l'en-tête HSTS (impossible sur le site statique d'un compte de stockage).

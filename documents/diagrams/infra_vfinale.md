@@ -1,6 +1,4 @@
-# Infrastructure version finale — cible de production réelle
-
-VFinale : architecture cible pour une mise en production réelle avec des utilisateurs, hors périmètre du projet (qui s'arrête à la V2.5). Établie d'après le [schéma d'architecture technique](technical_architecture.md), le Plan Qualité (`07_choix_technologiques.md`) et le plan de déploiement Azure. Elle part de la [V2](infra_v2.md). Elle ajoute aux [V2 et V2.5](infra_v2.md) les briques payantes : Application Gateway + WAF, VNet privé, private endpoints, Atlas M10 et l'hébergement du front avec HSTS.
+# Infrastructure VFinale
 
 ```mermaid
 flowchart TD
@@ -75,24 +73,3 @@ flowchart TD
     class pemongo,peblob,pekv,mongo,blob,kv private
     class monitor,defender obs
 ```
-
-## Composants
-
-| Composant | Rôle |
-|---|---|
-| Application Gateway + WAF | Seule entrée publique : termine le TLS, filtre les attaques courantes (OWASP), route vers l'API |
-| VNet privé | Subnet des applications et subnet des private endpoints ; aucun autre service n'a d'adresse publique |
-| Private endpoints | Accès privé à MongoDB, au stockage et au Key Vault, sans passer par Internet ; le private endpoint Atlas demande un cluster M10 ou plus |
-| Hébergement du front | Static Web Apps ou Front Door, pour le domaine et l'en-tête HSTS |
-| Microservice IA Python | Reconnaissance faciale, appelé seulement par l'API, activé avec consentement explicite |
-| Clé gérée par le client | Chiffre les vecteurs biométriques dans le Blob (en place depuis la V2.5) ; purge automatique à la fin de l'événement |
-| Defender for Cloud | Recommandations de sécurité traitées ou refusées par écrit (niveau gratuit depuis la V2.5) |
-| Règles de détection | Cinq règles KQL (authentification, coffre, 5xx, blob, rôles), en place depuis la V2.5 |
-| Déploiement progressif | Révisions 10 % → 50 % → 100 %, avec retour arrière (depuis la V2.5) |
-
-## Ce qui change par rapport à la V2.5
-
-- Le réseau devient privé derrière une Application Gateway avec WAF, seule entrée publique.
-- La base passe sur Atlas M10, joint par un private endpoint ; le stockage et le Key Vault aussi.
-- Le front passe sur Front Door ou Static Web Apps, avec l'en-tête HSTS.
-- La reconnaissance faciale est ouverte à de vrais utilisateurs, avec les mesures RGPD mises en place en V2.5.
