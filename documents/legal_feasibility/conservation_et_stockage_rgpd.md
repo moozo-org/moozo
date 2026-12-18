@@ -1,6 +1,6 @@
 # Stockage hot, warm et cold conforme
 
-Guide court pour comprendre où ranger les données de Moozo selon leur fraîcheur, sans sortir du RGPD. Complète [09_conformite_legale.md](09_conformite_legale.md).
+Guide court pour comprendre où ranger les données de Moozo selon leur fraîcheur, sans sortir du RGPD. Complète [conformite_rgpd_et_risques.md](conformite_rgpd_et_risques.md).
 
 ## Les trois niveaux
 

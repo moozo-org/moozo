@@ -1,8 +1,6 @@
 # Conformité légale (T-LAW)
 
-Rapport de faisabilité légale demandé par l’avocate le 4 décembre 2026. Répartition : Grégoire (vision globale), Paul (base de données), Mehdi (données, transferts, infrastructure). Les points **[à confirmer]** sont à valider avec le DPO ou l’avocate.
-
-> **En bref :** Moozo est **viable légalement, sous deux conditions** : ne pas activer la reconnaissance faciale pour de vrais invités avant le consentement explicite et l’AIPD (V2.5), et sauvegarder la base (V2).
+Introduction et résumé dans le [README](README.md).
 
 ## 1. Hébergement
 
@@ -73,7 +71,7 @@ Aucune donnée biométrique ne passe par l’infrastructure en V1. Flux prévu �
 | Paiements | 10 ans **[à confirmer]** | Chez Stripe |
 | Journaux | 30 jours | Log Analytics (en place) |
 
-Copies : Atlas M0 n’a aucune sauvegarde (Atlas Flex en V2) ; une photo effacée reste récupérable 7 jours dans le Blob. Niveaux de stockage : voir [10_stockage_hot_warm_cold.md](10_stockage_hot_warm_cold.md).
+Copies : Atlas M0 n’a aucune sauvegarde (Atlas Flex en V2) ; une photo effacée reste récupérable 7 jours dans le Blob. Niveaux de stockage : voir [conservation_et_stockage_rgpd.md](conservation_et_stockage_rgpd.md).
 
 ## 6. Sécurité des transferts
 
