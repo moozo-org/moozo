@@ -25,7 +25,7 @@ Phase de construction. Le développement se fait en local (docker-compose : API,
 | Email transactionnel | Brevo | Free (300 / jour) | 0 € |
 | Total estimatif |  |  | ≈ 5 à 6 € |
 
-> **Changement de plan (V1, 27/11/2026)** : le front est servi par le site statique d'un compte de stockage (Static Web Apps n'est pas disponible dans les régions autorisées par l'abonnement), le registre est Azure Container Registry dès le départ, et il n'y a ni Application Gateway ni endpoints privés. Les ressources sont en Belgium Central. Voir la section Architecture de [07_choix_technologiques.md](../quality_plan/07_choix_technologiques.md) et les décisions techniques [07](../deliverables_register/technical_decisions/decision_07_azure-region.md) à [10](../deliverables_register/technical_decisions/decision_10_v1-scope.md).
+> **Changement de plan (V1)** : site statique Storage, Azure Container Registry, ni passerelle ni endpoints privés. Voir les décisions techniques [07](../deliverables_register/technical_decisions/decision_07_azure-region.md) à [10](../deliverables_register/technical_decisions/decision_10_v1-scope.md).
 
 ### Phase 1 - Lancement / MVP
 
@@ -50,7 +50,7 @@ Mise en production avec les premiers utilisateurs (≈ 10 événements/mois). Ar
 | Email transactionnel | Brevo | Free (300 / jour) | 0 € |
 | Total estimatif |  |  | ≈ 19 à 38 € |
 
-> **Changement de plan (V1, 27/11/2026)** : mêmes changements qu'en phase 0. Les endpoints privés ne sont plus prévus au lancement : ils font partie de la VFinale, architecture cible pour une mise en production réelle avec des utilisateurs, hors périmètre du projet (qui s'arrête à la V2.5).
+> **Changement de plan (V1)** : mêmes changements qu'en phase 0 ; les endpoints privés passent en VFinale.
 
 ### Phase 2 - Croissance
 
